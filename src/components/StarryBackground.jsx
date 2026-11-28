@@ -23,7 +23,11 @@ export default function StarryBackground() {
         <span
           key={idx}
           style={{ top: star.top, left: star.left, animationDelay: star.delay }}
-          className={`absolute rounded-full bg-cream/80 shadow-[0_0_8px_rgba(245,168,59,0.55)] animate-twinkle ${star.size}`}
+          className={`absolute rounded-full ${
+            idx % 2 === 0
+              ? 'bg-amber shadow-star-amber'
+              : 'bg-lavender shadow-star-lavender'
+          } animate-twinkle motion-reduce:animate-none ${star.size}`}
         />
       ))}
     </div>
