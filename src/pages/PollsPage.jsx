@@ -1,14 +1,21 @@
 import { Check } from 'lucide-react';
 import { usePolls } from '../hooks/usePolls';
 import { useI18n } from '../i18n/I18nContext';
+import { useToast } from '../components/ToastContext';
 import { LoadingState, ErrorState } from '../components/StatusFeedback';
 
 export default function PollsPage() {
   const { t, lang } = useI18n();
+  const { showToast } = useToast();
   const { polls, userVotes, loading, error, reload, castVote } = usePolls();
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState message={error} onRetry={reload} />;
+
+  const handleVote = async (pollId, optionId) => {
+    await castVote(pollId, optionId);
+    showToast(t('polls.voted'));
+  };
 
   return (
     <div className="space-y-5 animate-fade-up">
@@ -26,7 +33,7 @@ export default function PollsPage() {
           return (
             <section
               key={poll.id}
-              className="rounded-3xl border border-cream/15 bg-forest-light/70 p-4 space-y-3"
+              className="rounded-3xl border border-cream/15 bg-forest-light/75 p-4 space-y-3 shadow-lg"
             >
               <h2 className="text-base font-bold text-cream">{question}</h2>
               <div className="space-y-2.5">
@@ -38,11 +45,11 @@ export default function PollsPage() {
                     <button
                       key={option.id}
                       type="button"
-                      onClick={() => castVote(poll.id, option.id)}
+                      onClick={() => handleVote(poll.id, option.id)}
                       aria-pressed={isSelected}
-                      className={`relative w-full overflow-hidden rounded-2xl border p-3.5 text-left transition min-h-[52px] ${
+                      className={`relative w-full overflow-hidden rounded-2xl border p-3.5 text-left transition min-h-[52px] active:scale-[0.99] ${
                         isSelected
-                          ? 'border-amber bg-forest-deep/80'
+                          ? 'border-amber bg-forest-deep/85'
                           : 'border-cream/15 bg-forest-deep/50 hover:border-amber/40'
                       }`}
                     >
