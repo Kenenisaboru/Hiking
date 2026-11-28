@@ -8,6 +8,7 @@ import {
   Share2,
   Languages,
   Check,
+  ShieldAlert,
 } from 'lucide-react';
 import { EVENT } from '../config/event';
 import { useI18n } from '../i18n/I18nContext';
@@ -141,6 +142,38 @@ export default function MorePage() {
           </span>
         </button>
       </div>
+
+      {/* Offline Emergency Contacts */}
+      <section className="rounded-3xl border border-dashed border-orange/50 bg-forest-light/70 p-4 space-y-3">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange">
+          <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+          <span>Offline Emergency &amp; First Aid</span>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          <a
+            href={`tel:${EVENT.emergency.organizerPhone.replace(/[^+\d]/g, '')}`}
+            className="flex flex-col rounded-xl border border-cream/15 bg-forest-deep/75 p-3 transition hover:border-amber"
+          >
+            <span className="text-[11px] font-semibold text-cream-muted">
+              {EVENT.emergency.organizerLabel}
+            </span>
+            <span className="mt-0.5 text-sm font-bold text-amber">
+              {EVENT.emergency.organizerPhone}
+            </span>
+          </a>
+          <a
+            href={`tel:${EVENT.emergency.redCrossPhone}`}
+            className="flex flex-col rounded-xl border border-cream/15 bg-forest-deep/75 p-3 transition hover:border-orange"
+          >
+            <span className="text-[11px] font-semibold text-cream-muted">
+              {EVENT.emergency.redCrossLabel}
+            </span>
+            <span className="mt-0.5 text-sm font-bold text-orange">
+              Call {EVENT.emergency.redCrossPhone}
+            </span>
+          </a>
+        </div>
+      </section>
 
       {/* Language Toggle */}
       <section className="rounded-3xl border border-dashed border-amber/45 bg-forest-light/70 p-4">
