@@ -89,8 +89,8 @@ export default function Layout({ children }) {
               className={({ isActive }) =>
                 `relative flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] transition-all min-h-[54px] active:scale-95 ${
                   isActive
-                    ? 'bg-amber/15 text-amber font-bold shadow-[inset_0_0_0_1px_rgba(245,168,59,0.3)]'
-                    : 'text-cream-muted/75 hover:bg-cream/5 hover:text-cream font-medium'
+                    ? 'bg-flame/15 text-flame font-bold shadow-tab-glow'
+                    : 'text-lavender hover:bg-cream/5 hover:text-cream font-medium'
                 }`
               }
             >
