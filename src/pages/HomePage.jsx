@@ -12,13 +12,13 @@ import {
   MapPin,
   Sparkles,
   ArrowRight,
-  Users,
-  Backpack,
-  BarChart3,
+  CreditCard,
+  CheckSquare,
   ThermometerSnowflake,
   Navigation,
 } from 'lucide-react';
 import { EVENT } from '../config/event';
+import { PAYMENT_CONFIG } from '../config/payment';
 import { useI18n } from '../i18n/I18nContext';
 import { useRsvps } from '../hooks/useRsvps';
 
@@ -78,10 +78,10 @@ export default function HomePage() {
 
             {goingHeadcount > 0 && (
               <Link
-                to="/going"
+                to="/rsvp"
                 className="inline-flex items-center gap-1.5 rounded-full border border-cream/20 bg-forest-deep/85 px-3 py-1 text-xs font-bold text-cream backdrop-blur-md transition hover:border-amber"
               >
-                <Users className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>{goingHeadcount} {t('going.totalGoing')}</span>
               </Link>
             )}
@@ -115,6 +115,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* TWO PRIMARY QUICK ACTION BUTTONS */}
+      <section aria-label="Quick actions" className="grid grid-cols-2 gap-3">
+        <Link
+          to="/pay"
+          className="group flex min-h-[58px] items-center justify-center gap-2.5 rounded-2xl bg-cta-gradient px-4 py-3 text-sm font-extrabold text-forest-deep shadow-lg transition hover:brightness-105 active:scale-95"
+        >
+          <CreditCard className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" aria-hidden="true" />
+          <span>{t('home.payQuickBtn')}</span>
+        </Link>
+        <Link
+          to="/rsvp"
+          className="group flex min-h-[58px] items-center justify-center gap-2.5 rounded-2xl border border-amber/60 bg-forest-light/90 px-4 py-3 text-sm font-extrabold text-amber shadow-md transition hover:bg-amber hover:text-forest-deep active:scale-95"
+        >
+          <CheckSquare className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" aria-hidden="true" />
+          <span>{t('home.rsvpQuickBtn')}</span>
+        </Link>
+      </section>
+
       {/* Activity Icon Row */}
       <section aria-label="Event activities" className="grid grid-cols-5 gap-2">
         {EVENT.activities.map((act) => {
@@ -122,7 +140,7 @@ export default function HomePage() {
           return (
             <Link
               key={act.id}
-              to="/schedule"
+              to="/about"
               className="group flex flex-col items-center gap-1.5 text-center"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full border border-amber/55 bg-forest-light/85 text-amber shadow-sm transition group-hover:scale-105 group-hover:bg-amber group-hover:text-forest-deep">
@@ -237,41 +255,27 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Quick Shortcuts */}
-      <section className="grid grid-cols-2 gap-3">
-        <Link
-          to="/packing"
-          className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-forest-light/65 p-3.5 transition hover:border-amber/50"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber">
-            <Backpack className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-bold text-cream">{t('nav.packing')}</span>
-        </Link>
-        <Link
-          to="/polls"
-          className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-forest-light/65 p-3.5 transition hover:border-amber/50"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange/15 text-orange">
-            <BarChart3 className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-bold text-cream">{t('nav.polls')}</span>
-        </Link>
-      </section>
-
       {/* Gradient CTA Banner */}
       <section className="rounded-3xl bg-cta-gradient p-5 text-forest-deep shadow-xl">
         <h2 className="text-xl font-extrabold">{EVENT.heading}</h2>
         <p className="mt-1 text-sm font-medium text-forest-deep/90">
-          {EVENT.tagline}
+          Contribution: {PAYMENT_CONFIG.feePerStudent} {PAYMENT_CONFIG.currency} • {EVENT.tagline}
         </p>
-        <Link
-          to="/rsvp"
-          className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-forest-deep px-6 py-3 text-sm font-bold text-cream shadow-md transition hover:bg-forest active:scale-95"
-        >
-          <span>{t('home.ctaButton')}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link
+            to="/rsvp"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-forest-deep px-6 py-2.5 text-sm font-bold text-cream shadow-md transition hover:bg-forest active:scale-95"
+          >
+            <span>{t('home.ctaButton')}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            to="/about"
+            className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full border border-forest-deep/30 bg-forest-deep/10 px-4 py-2.5 text-xs font-extrabold text-forest-deep hover:bg-forest-deep/20"
+          >
+            <span>Read Details &amp; FAQ</span>
+          </Link>
+        </div>
       </section>
     </div>
   );
