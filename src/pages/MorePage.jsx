@@ -158,7 +158,7 @@ export default function MorePage() {
     <div className="space-y-5 animate-fade-up">
       {/* Header */}
       <header className="space-y-1">
-        <h1 className="text-2xl font-extrabold text-cream sm:text-3xl">{t('more.title')}</h1>
+        <h1 className="text-2xl font-extrabold text-lavender sm:text-3xl">{t('more.title')}</h1>
         <p className="text-sm text-cream-muted">{t('more.subtitle')}</p>
       </header>
 
@@ -172,7 +172,7 @@ export default function MorePage() {
             className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-forest-light"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber/15 text-amber">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lavender/15 text-lavender">
                 <CalendarClock className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -295,7 +295,7 @@ export default function MorePage() {
             className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-forest-light"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange/15 text-orange">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint/15 text-mint">
                 <BarChart3 className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -335,7 +335,7 @@ export default function MorePage() {
                             }`}
                           >
                             <div
-                              className="absolute inset-y-0 left-0 bg-amber/20"
+                              className="absolute inset-y-0 left-0 bg-results-gradient"
                               style={{ width: `${pct}%` }}
                             />
                             <div className="relative flex justify-between gap-2 font-medium">
@@ -567,7 +567,7 @@ export default function MorePage() {
           role="dialog"
           aria-modal="true"
           onClick={() => setActivePhotoModal(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-night/85 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -576,14 +576,14 @@ export default function MorePage() {
             <button
               type="button"
               onClick={() => setActivePhotoModal(null)}
-              className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-cream"
+              className="absolute right-3 top-3 z-10 rounded-full bg-night/60 p-2 text-cream"
             >
               <X className="h-5 w-5" />
             </button>
             <img
               src={activePhotoModal.url}
               alt=""
-              className="max-h-[75dvh] w-full object-contain bg-black"
+              className="max-h-[75dvh] w-full object-contain bg-night"
             />
             <div className="flex items-center justify-between p-3 text-xs text-cream">
               <span>{activePhotoModal.caption || 'Trip Photo'}</span>
