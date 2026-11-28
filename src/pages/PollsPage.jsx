@@ -54,7 +54,7 @@ export default function PollsPage() {
                       }`}
                     >
                       <div
-                        className="absolute inset-y-0 left-0 bg-amber/20 transition-all duration-300"
+                        className="absolute inset-y-0 left-0 bg-results-gradient transition-all duration-300"
                         style={{ width: `${pct}%` }}
                       />
                       <div className="relative z-10 flex items-center justify-between gap-2">
