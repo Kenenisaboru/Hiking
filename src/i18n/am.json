@@ -1,13 +1,11 @@
 {
   "nav": {
     "home": "መነሻ",
+    "about": "ስለ ጉዞው",
+    "pay": "ክፍያ",
     "rsvp": "ምዝገባ",
-    "going": "ተሳታፊዎች",
-    "schedule": "መርሃ ግብር",
-    "packing": "ሻንጣ",
-    "polls": "ምርጫ",
-    "gallery": "ፎቶዎች",
-    "more": "ተጨማሪ"
+    "more": "ተጨማሪ",
+    "admin": "አስተዳዳሪ"
   },
   "common": {
     "loading": "በመጫን ላይ...",
@@ -17,7 +15,8 @@
     "installApp": "መተግበሪያውን ጫን",
     "iosInstallTitle": "በ iPhone / iPad ላይ ለመጫን",
     "iosInstallSteps": "በ Safari ውስጥ Share ይንኩ፣ ከዚያ \"Add to Home Screen\" የሚለውን ይምረጡ።",
-    "close": "ዝጋ"
+    "close": "ዝጋ",
+    "copied": "ተቀድቷል!"
   },
   "home": {
     "destinationLabel": "መድረሻ",
@@ -30,7 +29,62 @@
     "mins": "ደቂቃ",
     "secs": "ሰከንድ",
     "eventStarted": "የጉዞው ቀን ደርሷል!",
-    "ctaButton": "ቦታዎን ያረጋግጡ"
+    "ctaButton": "ቦታዎን ያረጋግጡ",
+    "payQuickBtn": "ክፍያ ፈጽም",
+    "rsvpQuickBtn": "ይመዝገቡ"
+  },
+  "about": {
+    "title": "ስለ ሐረር ጉዞ",
+    "subtitle": "ምን ይጠበቃል፣ ምን መያዝ እንዳለበት እና የጉዞ መመሪያዎች",
+    "storyBadge": "የክፍላችን ጉዞ",
+    "expectTitle": "ምን ይጠበቃል",
+    "includedTitle": "የተካተቱ ነገሮች",
+    "bringTitle": "የሚያዙ ነገሮች",
+    "rulesTitle": "ደንቦችና የደህንነት ምክሮች",
+    "committeeTitle": "አስተባባሪ ኮሚቴ",
+    "faqTitle": "ተደጋግመው የሚጠየቁ ጥያቄዎች"
+  },
+  "pay": {
+    "title": "የጉዞ ክፍያ",
+    "subtitle": "ክፍያዎን ይፈጽሙ እና ማረጋገጫ ደረሰኝ ያስገቡ",
+    "feeNotice": "የአንድ ተማሪ {amount} {currency}",
+    "deadlineNotice": "የመጨረሻ ቀን፡ {date}",
+    "accountsTitle": "ይፋዊ የክፍያ አካውንቶች",
+    "formTitle": "የክፍያ ማረጋገጫ ቅጽ",
+    "fullName": "ሙሉ ስም",
+    "phone": "ስልክ ቁጥር",
+    "amountPaid": "የተከፈለው መጠን ({currency})",
+    "paymentMethod": "የክፍያ ዘዴ",
+    "reference": "የግብይት / ሪፈረንስ ቁጥር",
+    "screenshot": "የክፍያ ስክሪንሾት (ደረሰኝ)",
+    "compressing": "ስክሪንሾት በመጭመቅ ላይ...",
+    "submit": "ማረጋገጫውን አስገባ",
+    "submitting": "በማስገባት ላይ...",
+    "myPaymentsTitle": "የእኔ ክፍያዎች ሁኔታ",
+    "noPayments": "እስካሁን በዚህ ስልክ የተላከ ክፍያ የለም።",
+    "statuses": {
+      "pending": "በግምገማ ላይ (Pending)",
+      "approved": "ተረጋግጧል (Approved)",
+      "rejected": "እንደገና ይሞክሩ (Rejected)"
+    }
+  },
+  "admin": {
+    "title": "የአስተባባሪዎች ዳሽቦርድ",
+    "subtitle": "የተማሪዎችን ክፍያ ይገምግሙና ያረጋግጡ",
+    "collected": "የተሰበሰበ ጠቅላላ",
+    "expected": "የሚጠበቅ ጠቅላላ",
+    "approved": "የተረጋገጠ",
+    "pending": "በመጠባበቅ ላይ",
+    "rejected": "ተቀባይነት ያላገኘ",
+    "unpaidTitle": "እመጣለሁ ብለው ያልከፈሉ",
+    "allPaid": "ሁሉም የሚመጡ ተማሪዎች ከፍለዋል!",
+    "table": {
+      "student": "ተማሪ",
+      "method": "ዘዴና ቁጥር",
+      "amount": "መጠን",
+      "screenshot": "ደረሰኝ",
+      "actions": "እርምጃዎች"
+    }
   },
   "activities": {
     "travel": "ጉዞ",
@@ -40,8 +94,8 @@
     "music": "ሙዚቃና ጨዋታዎች"
   },
   "rsvp": {
-    "title": "ተሳትፎዎን ያረጋግጡ",
-    "subtitle": "ወደ ሐረር ጉዞ መምጣትዎን ለክፍሉ ያሳውቁ።",
+    "title": "የጉዞ ምዝገባ",
+    "subtitle": "መምጣትዎን ያረጋግጡ",
     "nameLabel": "ሙሉ ስም",
     "namePlaceholder": "ለምሳሌ፡ አበበ ከበደ",
     "statusLabel": "ይመጣሉ?",
@@ -59,7 +113,7 @@
     "nameRequired": "እባክዎ ስምዎን ያስገቡ።"
   },
   "going": {
-    "title": "ማን ይመጣል",
+    "title": "ተሳታፊዎች",
     "subtitle": "የInformation Science ተማሪዎችና ጓደኞች",
     "totalGoing": "የሚመጡ",
     "totalMaybe": "ምናልባት",
@@ -100,8 +154,8 @@
     "captionPrompt": "አጭር መግለጫ (አማራጭ)"
   },
   "more": {
-    "title": "ፈጣን አገልግሎቶች",
-    "subtitle": "ስልክ፣ ካርታ፣ ቀን መቁጠሪያ እና ቋንቋ",
+    "title": "ተጨማሪ መገልገያዎች",
+    "subtitle": "መርሃ ግብር፣ ሻንጣ፣ ምርጫዎች፣ ፎቶዎች እና አገልግሎቶች",
     "call": "ለአዘጋጁ ይደውሉ",
     "whatsapp": "በ WhatsApp ይጻፉ",
     "telegram": "በ Telegram ይክፈቱ",
