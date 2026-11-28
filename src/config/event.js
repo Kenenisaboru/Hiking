@@ -21,6 +21,15 @@ export const EVENT = {
   contact: '+251-972938910',
   contactDigits: '251972938910',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Harar%2C+Ethiopia',
+  // TODO: confirm exact campus gate / pickup spot
+  meetingPoint: 'Main Campus Gate (07:45 assembly)',
+  weatherTip: 'Harar nights drop to ~12–15°C — pack a warm hoodie & extra socks.',
+  emergency: {
+    organizerLabel: 'Trip Organizer',
+    organizerPhone: '+251-972938910',
+    redCrossLabel: 'Ethiopian Red Cross',
+    redCrossPhone: '907',
+  },
   activities: [
     { id: 'travel', labelKey: 'activities.travel', icon: 'Bus' },
     { id: 'food', labelKey: 'activities.food', icon: 'Utensils' },
