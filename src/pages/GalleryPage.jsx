@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Camera, ImagePlus, X } from 'lucide-react';
+import { Camera, ImagePlus, Trash2, X } from 'lucide-react';
 import { usePhotos } from '../hooks/usePhotos';
 import { useI18n } from '../i18n/I18nContext';
 import { useToast } from '../components/ToastContext';
@@ -30,7 +30,7 @@ function compressImage(file, maxWidth = 720, quality = 0.72) {
 export default function GalleryPage() {
   const { t } = useI18n();
   const { showToast } = useToast();
-  const { photos, loading, error, uploading, reload, uploadPhoto } = usePhotos();
+  const { photos, loading, error, uploading, reload, uploadPhoto, deletePhoto } = usePhotos();
   const inputRef = useRef(null);
   const [caption, setCaption] = useState('');
   const [activePhoto, setActivePhoto] = useState(null);
@@ -150,9 +150,26 @@ export default function GalleryPage() {
               alt={activePhoto.caption || 'Hiking & Campfire Night photo'}
               className="max-h-[75dvh] w-full object-contain bg-black"
             />
-            {activePhoto.caption && (
-              <p className="px-4 py-3 text-sm text-cream">{activePhoto.caption}</p>
-            )}
+            <div className="flex items-center justify-between gap-3 px-4 py-3">
+              <p className="truncate text-sm text-cream">
+                {activePhoto.caption || 'Hiking & Campfire Night'}
+              </p>
+              {activePhoto.custom && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await deletePhoto(activePhoto.id);
+                    setActivePhoto(null);
+                    showToast('Photo removed');
+                  }}
+                  aria-label="Delete photo"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-orange/50 px-3 py-1 text-xs font-bold text-orange hover:bg-orange/15"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Delete</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
