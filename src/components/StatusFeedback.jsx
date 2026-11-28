@@ -1,4 +1,4 @@
-import { Loader2, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 
 export function LoadingState({ message }) {
@@ -7,10 +7,19 @@ export function LoadingState({ message }) {
     <div
       role="status"
       aria-live="polite"
-      className="flex flex-col items-center justify-center gap-3 py-14 text-cream-muted"
+      aria-label={message || t('common.loading')}
+      className="space-y-4 py-2"
     >
-      <Loader2 className="h-7 w-7 animate-spin text-amber" aria-hidden="true" />
-      <p className="text-sm font-medium">{message || t('common.loading')}</p>
+      <div className="h-7 w-44 rounded-xl bg-forest-light/80 animate-pulse" />
+      <div className="h-4 w-64 rounded-lg bg-forest-light/60 animate-pulse" />
+      <div className="space-y-3 pt-2">
+        {[1, 2, 3].map((n) => (
+          <div
+            key={n}
+            className="h-20 w-full rounded-2xl border border-cream/10 bg-forest-light/70 animate-pulse"
+          />
+        ))}
+      </div>
     </div>
   );
 }
