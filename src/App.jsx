@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { I18nProvider } from './i18n/I18nContext';
 import { ToastProvider } from './components/ToastContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import UpdatePrompt from './components/UpdatePrompt';
 import Layout from './components/Layout';
 import { LoadingState } from './components/StatusFeedback';
 
@@ -37,6 +38,7 @@ export default function App() {
               </Suspense>
             </ErrorBoundary>
           </Layout>
+          <UpdatePrompt />
         </BrowserRouter>
       </ToastProvider>
     </I18nProvider>
