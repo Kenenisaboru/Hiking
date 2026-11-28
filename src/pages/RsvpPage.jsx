@@ -19,13 +19,13 @@ const STATUS_OPTIONS = ['going', 'maybe', 'cant'];
 const BADGE_STYLES = {
   going: 'bg-amber/20 text-amber border-amber/40',
   maybe: 'bg-cream/10 text-cream-muted border-cream/25',
-  cant: 'bg-orange/20 text-orange border-orange/40',
+  cant: 'bg-coral/20 text-coral border-coral/40',
 };
 
 const AVATAR_STYLES = {
   going: 'bg-amber/20 text-amber border-amber/50',
   maybe: 'bg-cream/10 text-cream border-cream/25',
-  cant: 'bg-orange/20 text-orange border-orange/40',
+  cant: 'bg-coral/20 text-coral border-coral/40',
 };
 
 function getInitials(name) {
@@ -106,7 +106,7 @@ export default function RsvpPage() {
       {saved && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-amber/50 bg-amber/15 p-4 text-sm font-semibold text-amber shadow-lg"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-mint/50 bg-mint/15 p-4 text-sm font-semibold text-mint shadow-lg"
         >
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -125,7 +125,7 @@ export default function RsvpPage() {
       {(formError || error) && (
         <div
           role="alert"
-          className="rounded-2xl border border-orange/60 bg-orange/15 p-3.5 text-sm text-cream"
+          className="rounded-2xl border border-coral/60 bg-coral/15 p-3.5 text-sm text-cream"
         >
           {formError || error}
         </div>
@@ -165,7 +165,7 @@ export default function RsvpPage() {
                   aria-pressed={active}
                   className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold transition active:scale-95 ${
                     active
-                      ? 'border-amber bg-amber text-forest-deep shadow'
+                      ? 'border-flame bg-flame text-night shadow'
                       : 'border-cream/20 bg-forest-deep/60 text-cream-muted hover:border-amber/50'
                   }`}
                 >
