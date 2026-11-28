@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getPhotos, addPhoto } from '../services/api';
+import { getPhotos, addPhoto, removePhoto } from '../services/api';
 
 export function usePhotos() {
   const [photos, setPhotos] = useState([]);
@@ -39,5 +39,15 @@ export function usePhotos() {
     }
   }, []);
 
-  return { photos, loading, error, uploading, reload: load, uploadPhoto };
+  const deletePhoto = useCallback(async (photoId) => {
+    setError(null);
+    try {
+      const updated = await removePhoto(photoId);
+      setPhotos(updated);
+    } catch (err) {
+      setError(err.message || 'Failed to delete photo');
+    }
+  }, []);
+
+  return { photos, loading, error, uploading, reload: load, uploadPhoto, deletePhoto };
 }
