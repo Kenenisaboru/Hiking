@@ -4,6 +4,7 @@
 
 const KEYS = {
   rsvps: 'hcn_rsvps_v1',
+  myRsvpId: 'hcn_my_rsvp_id_v1',
   polls: 'hcn_polls_v1',
   pollVotes: 'hcn_poll_votes_v1',
   photos: 'hcn_photos_v1',
@@ -107,6 +108,14 @@ export async function getRsvps() {
   return readStore(KEYS.rsvps, SEED_RSVPS);
 }
 
+export function getMyRsvpId() {
+  try {
+    return localStorage.getItem(KEYS.myRsvpId) || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function addRsvp({ name, status, guests = 0, note = '' }) {
   await delay(160);
   const trimmedName = String(name || '').trim();
@@ -124,7 +133,39 @@ export async function addRsvp({ name, status, guests = 0, note = '' }) {
   };
   const updated = [entry, ...list];
   writeStore(KEYS.rsvps, updated);
+  try {
+    localStorage.setItem(KEYS.myRsvpId, entry.id);
+  } catch {
+    // Ignore storage errors
+  }
   return entry;
+}
+
+export async function updateRsvp(id, { name, status, guests = 0, note = '' }) {
+  await delay(140);
+  const trimmedName = String(name || '').trim();
+  if (!trimmedName) {
+    throw new Error('Name is required.');
+  }
+  const list = readStore(KEYS.rsvps, SEED_RSVPS);
+  let updatedEntry = null;
+  const updated = list.map((item) => {
+    if (item.id !== id) return item;
+    updatedEntry = {
+      ...item,
+      name: trimmedName,
+      status,
+      guests: Math.max(0, Math.min(10, Number(guests) || 0)),
+      note: String(note || '').trim(),
+      updatedAt: new Date().toISOString(),
+    };
+    return updatedEntry;
+  });
+  if (!updatedEntry) {
+    return addRsvp({ name, status, guests, note });
+  }
+  writeStore(KEYS.rsvps, updated);
+  return updatedEntry;
 }
 
 export async function getPolls() {
@@ -184,8 +225,17 @@ export async function addChecklistItem(label) {
     label: trimmed,
     labelAm: trimmed,
     checked: false,
+    custom: true,
   };
   const updated = [...items, entry];
+  writeStore(KEYS.checklist, updated);
+  return updated;
+}
+
+export async function removeChecklistItem(itemId) {
+  await delay(60);
+  const items = readStore(KEYS.checklist, SEED_CHECKLIST);
+  const updated = items.filter((item) => item.id !== itemId);
   writeStore(KEYS.checklist, updated);
   return updated;
 }
@@ -206,8 +256,17 @@ export async function addPhoto({ url, caption = '' }) {
     url,
     caption: String(caption || '').trim(),
     createdAt: new Date().toISOString(),
+    custom: true,
   };
   const updated = [entry, ...photos];
   writeStore(KEYS.photos, updated);
   return entry;
+}
+
+export async function removePhoto(photoId) {
+  await delay(80);
+  const photos = readStore(KEYS.photos, SEED_PHOTOS);
+  const updated = photos.filter((p) => p.id !== photoId);
+  writeStore(KEYS.photos, updated);
+  return updated;
 }
