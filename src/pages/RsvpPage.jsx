@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Minus, Plus, Users } from 'lucide-react';
 import { useRsvps } from '../hooks/useRsvps';
@@ -10,13 +10,22 @@ const STATUS_OPTIONS = ['going', 'maybe', 'cant'];
 export default function RsvpPage() {
   const { t } = useI18n();
   const { showToast } = useToast();
-  const { submitRsvp, submitting, error } = useRsvps();
+  const { myRsvp, submitRsvp, submitting, error } = useRsvps();
   const [name, setName] = useState('');
   const [status, setStatus] = useState('going');
   const [guests, setGuests] = useState(0);
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState('');
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (myRsvp) {
+      setName(myRsvp.name || '');
+      setStatus(myRsvp.status || 'going');
+      setGuests(Number(myRsvp.guests) || 0);
+      setNote(myRsvp.note || '');
+    }
+  }, [myRsvp]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,9 +39,6 @@ export default function RsvpPage() {
       await submitRsvp({ name, status, guests, note });
       setSaved(true);
       showToast(t('rsvp.success'));
-      setName('');
-      setGuests(0);
-      setNote('');
     } catch {
       showToast(t('common.error'), 'error');
     }
@@ -163,7 +169,11 @@ export default function RsvpPage() {
           disabled={submitting}
           className="min-h-[52px] w-full rounded-full bg-cta-gradient px-6 py-3 text-base font-extrabold text-forest-deep shadow-lg transition hover:brightness-105 active:scale-95 disabled:opacity-60"
         >
-          {submitting ? t('rsvp.submitting') : t('rsvp.submit')}
+          {submitting
+            ? t('rsvp.submitting')
+            : myRsvp
+              ? `Update RSVP (${t(`rsvp.statuses.${status}`)})`
+              : t('rsvp.submit')}
         </button>
       </form>
     </div>
