@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { CheckCircle2, Minus, Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Minus, Plus, Users } from 'lucide-react';
 import { useRsvps } from '../hooks/useRsvps';
 import { useI18n } from '../i18n/I18nContext';
+import { useToast } from '../components/ToastContext';
 
 const STATUS_OPTIONS = ['going', 'maybe', 'cant'];
 
 export default function RsvpPage() {
   const { t } = useI18n();
+  const { showToast } = useToast();
   const { submitRsvp, submitting, error } = useRsvps();
   const [name, setName] = useState('');
   const [status, setStatus] = useState('going');
@@ -26,11 +29,12 @@ export default function RsvpPage() {
     try {
       await submitRsvp({ name, status, guests, note });
       setSaved(true);
+      showToast(t('rsvp.success'));
       setName('');
       setGuests(0);
       setNote('');
     } catch {
-      // Error state handled by hook
+      showToast(t('common.error'), 'error');
     }
   };
 
@@ -44,10 +48,19 @@ export default function RsvpPage() {
       {saved && (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-2xl border border-amber/50 bg-amber/15 p-4 text-sm font-semibold text-amber"
+          className="flex items-center justify-between gap-3 rounded-2xl border border-amber/50 bg-amber/15 p-4 text-sm font-semibold text-amber"
         >
-          <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span>{t('rsvp.success')}</span>
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span>{t('rsvp.success')}</span>
+          </div>
+          <Link
+            to="/going"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber px-3 py-1 text-xs font-bold text-forest-deep"
+          >
+            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t('nav.going')}</span>
+          </Link>
         </div>
       )}
 
@@ -62,7 +75,7 @@ export default function RsvpPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-3xl border border-cream/15 bg-forest-light/70 p-5"
+        className="space-y-5 rounded-3xl border border-cream/15 bg-forest-light/75 p-5 shadow-xl"
       >
         <div>
           <label htmlFor="rsvp-name" className="block text-xs font-bold uppercase tracking-wider text-amber">
@@ -74,7 +87,7 @@ export default function RsvpPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t('rsvp.namePlaceholder')}
-            className="mt-2 w-full rounded-xl border border-cream/20 bg-forest-deep/80 px-4 py-3 text-base text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-3 text-base text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
           />
         </div>
 
@@ -91,9 +104,9 @@ export default function RsvpPage() {
                   type="button"
                   onClick={() => setStatus(opt)}
                   aria-pressed={active}
-                  className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold transition ${
+                  className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold transition active:scale-95 ${
                     active
-                      ? 'border-amber bg-amber text-forest-deep'
+                      ? 'border-amber bg-amber text-forest-deep shadow'
                       : 'border-cream/20 bg-forest-deep/60 text-cream-muted hover:border-amber/50'
                   }`}
                 >
@@ -108,7 +121,7 @@ export default function RsvpPage() {
           <span className="block text-xs font-bold uppercase tracking-wider text-amber">
             {t('rsvp.guestsLabel')}
           </span>
-          <div className="mt-2 inline-flex items-center gap-4 rounded-xl border border-cream/20 bg-forest-deep/80 px-3 py-1.5">
+          <div className="mt-2 inline-flex items-center gap-4 rounded-xl border border-cream/20 bg-forest-deep/85 px-3 py-1.5">
             <button
               type="button"
               onClick={() => setGuests((g) => Math.max(0, g - 1))}
@@ -141,7 +154,7 @@ export default function RsvpPage() {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={t('rsvp.notePlaceholder')}
-            className="mt-2 w-full rounded-xl border border-cream/20 bg-forest-deep/80 px-4 py-3 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-3 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
           />
         </div>
 
