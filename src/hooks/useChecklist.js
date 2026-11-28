@@ -1,5 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getChecklist, toggleChecklistItem, addChecklistItem } from '../services/api';
+import {
+  getChecklist,
+  toggleChecklistItem,
+  addChecklistItem,
+  removeChecklistItem,
+} from '../services/api';
 
 export function useChecklist() {
   const [items, setItems] = useState([]);
@@ -44,5 +49,15 @@ export function useChecklist() {
     }
   }, []);
 
-  return { items, loading, error, reload: load, toggleItem, addItem };
+  const deleteItem = useCallback(async (itemId) => {
+    setError(null);
+    try {
+      const updated = await removeChecklistItem(itemId);
+      setItems(updated);
+    } catch (err) {
+      setError(err.message || 'Failed to remove item');
+    }
+  }, []);
+
+  return { items, loading, error, reload: load, toggleItem, addItem, deleteItem };
 }
