@@ -1,0 +1,116 @@
+{
+  "nav": {
+    "home": "Home",
+    "rsvp": "RSVP",
+    "going": "Going",
+    "schedule": "Plan",
+    "packing": "Pack",
+    "polls": "Polls",
+    "gallery": "Photos",
+    "more": "More"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Retry",
+    "offlineBadge": "Offline mode — saved on device",
+    "installApp": "Install App",
+    "iosInstallTitle": "Install on iPhone / iPad",
+    "iosInstallSteps": "Tap Share in Safari, then choose \"Add to Home Screen\".",
+    "close": "Close"
+  },
+  "home": {
+    "destinationLabel": "Destination",
+    "dateLabel": "Date",
+    "timeLabel": "Departure",
+    "contactLabel": "Organizer",
+    "countdownTitle": "Countdown to Departure",
+    "days": "Days",
+    "hours": "Hours",
+    "mins": "Mins",
+    "secs": "Secs",
+    "eventStarted": "Adventure Day is Here!",
+    "ctaButton": "Confirm Your Spot"
+  },
+  "activities": {
+    "travel": "Travel",
+    "food": "Food & Drinks",
+    "camping": "Camping",
+    "campfire": "Campfire",
+    "music": "Music & Games"
+  },
+  "rsvp": {
+    "title": "RSVP Now",
+    "subtitle": "Let the class know if you are joining the Harar trip.",
+    "nameLabel": "Your Full Name",
+    "namePlaceholder": "e.g., Abebe Kebede",
+    "statusLabel": "Are you coming?",
+    "statuses": {
+      "going": "Going",
+      "maybe": "Maybe",
+      "cant": "Can't"
+    },
+    "guestsLabel": "Extra Guests",
+    "noteLabel": "Note (optional)",
+    "notePlaceholder": "Dietary needs, song request, or seat preference...",
+    "submit": "Save My RSVP",
+    "submitting": "Saving...",
+    "success": "RSVP saved! See you on the trail.",
+    "nameRequired": "Please enter your name."
+  },
+  "going": {
+    "title": "Who's Going",
+    "subtitle": "Information Science classmates & friends",
+    "totalGoing": "Going",
+    "totalMaybe": "Maybe",
+    "totalGuests": "Total Headcount",
+    "empty": "No RSVPs yet. Be the first to confirm!",
+    "guestCount": "+{count} guest(s)"
+  },
+  "schedule": {
+    "title": "Trip Schedule",
+    "subtitle": "From campus departure to campfire night and return",
+    "items": {
+      "departure": { "title": "Departure to Harar", "desc": "Meet at main gate, attendance check, load bags." },
+      "hike": { "title": "Scenic Trail Hike", "desc": "Group hike through the hills, photos & rest stops." },
+      "campSetup": { "title": "Camp Setup", "desc": "Pitch tents together and prep the campfire circle." },
+      "dinner": { "title": "Group Dinner", "desc": "Hot meal, snacks, tea, and cold drinks." },
+      "campfire": { "title": "Campfire Stories", "desc": "Light the fire, share stories, laugh off mid-exams." },
+      "musicGames": { "title": "Music & Games", "desc": "Acoustic vibes, trivia, truth or dare, and dancing." },
+      "sleep": { "title": "Stargazing & Sleep", "desc": "Quiet night under the Harar sky." },
+      "return": { "title": "Breakfast & Return", "desc": "Morning coffee, pack camp, head back together." }
+    }
+  },
+  "packing": {
+    "title": "Packing Checklist",
+    "subtitle": "Tick items as you pack — saved automatically on your phone.",
+    "progress": "{done} of {total} packed"
+  },
+  "polls": {
+    "title": "Class Polls",
+    "subtitle": "Vote for food and campfire music!",
+    "votes": "{count} votes",
+    "voted": "Voted"
+  },
+  "gallery": {
+    "title": "Trip Gallery",
+    "subtitle": "Pick photos from your phone to share memories.",
+    "addPhoto": "Add Photo from Phone",
+    "empty": "No photos yet. Add the first memory!",
+    "captionPrompt": "Short caption (optional)"
+  },
+  "more": {
+    "title": "Quick Actions",
+    "subtitle": "Contact, directions, calendar & language",
+    "call": "Call Organizer",
+    "whatsapp": "Message on WhatsApp",
+    "telegram": "Open Telegram",
+    "maps": "Open Harar in Google Maps",
+    "calendar": "Add to Calendar (.ics)",
+    "share": "Share Invite Link",
+    "copied": "Invite link copied!",
+    "language": "Language / ቋንቋ",
+    "langEn": "English",
+    "langAm": "አማርኛ"
+  }
+}

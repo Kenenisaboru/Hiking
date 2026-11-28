@@ -1,0 +1,116 @@
+{
+  "nav": {
+    "home": "መነሻ",
+    "rsvp": "ምዝገባ",
+    "going": "ተሳታፊዎች",
+    "schedule": "መርሃ ግብር",
+    "packing": "ሻንጣ",
+    "polls": "ምርጫ",
+    "gallery": "ፎቶዎች",
+    "more": "ተጨማሪ"
+  },
+  "common": {
+    "loading": "በመጫን ላይ...",
+    "error": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "retry": "እንደገና ሞክር",
+    "offlineBadge": "ከመስመር ውጭ — በስልክዎ ላይ ተቀምጧል",
+    "installApp": "መተግበሪያውን ጫን",
+    "iosInstallTitle": "በ iPhone / iPad ላይ ለመጫን",
+    "iosInstallSteps": "በ Safari ውስጥ Share ይንኩ፣ ከዚያ \"Add to Home Screen\" የሚለውን ይምረጡ።",
+    "close": "ዝጋ"
+  },
+  "home": {
+    "destinationLabel": "መድረሻ",
+    "dateLabel": "ቀን",
+    "timeLabel": "መነሻ ሰዓት",
+    "contactLabel": "አዘጋጅ",
+    "countdownTitle": "እስከ ጉዞው የቀረው ጊዜ",
+    "days": "ቀናት",
+    "hours": "ሰዓታት",
+    "mins": "ደቂቃ",
+    "secs": "ሰከንድ",
+    "eventStarted": "የጉዞው ቀን ደርሷል!",
+    "ctaButton": "ቦታዎን ያረጋግጡ"
+  },
+  "activities": {
+    "travel": "ጉዞ",
+    "food": "ምግብና መጠጥ",
+    "camping": "ካምፒንግ",
+    "campfire": "የእሳት ዳር ጨዋታ",
+    "music": "ሙዚቃና ጨዋታዎች"
+  },
+  "rsvp": {
+    "title": "ተሳትፎዎን ያረጋግጡ",
+    "subtitle": "ወደ ሐረር ጉዞ መምጣትዎን ለክፍሉ ያሳውቁ።",
+    "nameLabel": "ሙሉ ስም",
+    "namePlaceholder": "ለምሳሌ፡ አበበ ከበደ",
+    "statusLabel": "ይመጣሉ?",
+    "statuses": {
+      "going": "እመጣለሁ",
+      "maybe": "ምናልባት",
+      "cant": "አልችልም"
+    },
+    "guestsLabel": "ተጨማሪ እንግዶች",
+    "noteLabel": "ማስታወሻ (አማራጭ)",
+    "notePlaceholder": "የምግብ ምርጫ፣ የሙዚቃ ጥያቄ...",
+    "submit": "ምዝገባውን አስቀምጥ",
+    "submitting": "በማስቀመጥ ላይ...",
+    "success": "ምዝገባዎ ተቀምጧል! በጉዞው እንገናኝ።",
+    "nameRequired": "እባክዎ ስምዎን ያስገቡ።"
+  },
+  "going": {
+    "title": "ማን ይመጣል",
+    "subtitle": "የInformation Science ተማሪዎችና ጓደኞች",
+    "totalGoing": "የሚመጡ",
+    "totalMaybe": "ምናልባት",
+    "totalGuests": "ጠቅላላ ብዛት",
+    "empty": "እስካሁን የተመዘገበ የለም።",
+    "guestCount": "+{count} እንግዳ"
+  },
+  "schedule": {
+    "title": "የጉዞ መርሃ ግብር",
+    "subtitle": "ከመነሻ እስከ የእሳት ዳር ምሽት እና መመለሻ",
+    "items": {
+      "departure": { "title": "ወደ ሐረር መነሻ", "desc": "ዋናው በር ላይ መሰብሰብ እና ሻንጣ መጫን።" },
+      "hike": { "title": "የተፈጥሮ እግር ጉዞ", "desc": "በተራሮች ላይ የቡድን ጉዞ እና ፎቶ።" },
+      "campSetup": { "title": "ድንኳን መትከል", "desc": "ድንኳኖችን በጋራ መትከል እና የእሳት ቦታ ማዘጋጀት።" },
+      "dinner": { "title": "የቡድን እራት", "desc": "ትኩስ ምግብ፣ ሻይ እና መጠጦች።" },
+      "campfire": { "title": "የእሳት ዳር ጨዋታ", "desc": "እሳት ማንደድ፣ ወግ እና ሳቅ።" },
+      "musicGames": { "title": "ሙዚቃና ጨዋታዎች", "desc": "ሙዚቃ፣ ጨዋታዎች እና ጭፈራ።" },
+      "sleep": { "title": "ኮከብ መመልከትና እንቅልፍ", "desc": "በሐረር ሰማይ ስር ሰላማዊ ምሽት።" },
+      "return": { "title": "ቁርስ እና መመለሻ", "desc": "የጠዋት ቡና እና ወደ ግቢ መመለስ።" }
+    }
+  },
+  "packing": {
+    "title": "የሚያዙ ነገሮች",
+    "subtitle": "ያዘጋጁትን ምልክት ያድርጉ — በስልክዎ ላይ ይቀመጣል።",
+    "progress": "ከ {total} ውስጥ {done} ተዘጋጅቷል"
+  },
+  "polls": {
+    "title": "የክፍል ምርጫዎች",
+    "subtitle": "ለምግብ እና ለሙዚቃ ድምጽ ይስጡ!",
+    "votes": "{count} ድምጽ",
+    "voted": "ድምጽ ሰጥተዋል"
+  },
+  "gallery": {
+    "title": "የጉዞ ፎቶዎች",
+    "subtitle": "ከስልክዎ ፎቶዎችን ይምረጡ እና ያጋሩ።",
+    "addPhoto": "ከስልክ ፎቶ ጨምር",
+    "empty": "እስካሁን ፎቶ የለም። የመጀመሪያውን ይጨምሩ!",
+    "captionPrompt": "አጭር መግለጫ (አማራጭ)"
+  },
+  "more": {
+    "title": "ፈጣን አገልግሎቶች",
+    "subtitle": "ስልክ፣ ካርታ፣ ቀን መቁጠሪያ እና ቋንቋ",
+    "call": "ለአዘጋጁ ይደውሉ",
+    "whatsapp": "በ WhatsApp ይጻፉ",
+    "telegram": "በ Telegram ይክፈቱ",
+    "maps": "ሐረርን በ Google Maps ይክፈቱ",
+    "calendar": "ወደ ቀን መቁጠሪያ ጨምር (.ics)",
+    "share": "የግብዣ ሊንክ አጋራ",
+    "copied": "ሊንኩ ተቀድቷል!",
+    "language": "ቋንቋ / Language",
+    "langEn": "English",
+    "langAm": "አማርኛ"
+  }
+}
