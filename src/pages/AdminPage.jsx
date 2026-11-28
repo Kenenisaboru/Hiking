@@ -74,8 +74,8 @@ export default function AdminPage() {
 
       {/* Financial Summary KPI Cards */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-dashed border-emerald-500/50 bg-forest-light/75 p-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Total Collected</p>
+        <div className="rounded-2xl border border-dashed border-mint/50 bg-forest-light/75 p-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-mint">Total Collected</p>
           <p className="mt-1 text-2xl font-extrabold text-cream">
             {summary?.totalCollected || 0}
             <span className="text-xs font-normal text-cream-muted ml-1">ETB</span>
@@ -172,9 +172,9 @@ export default function AdminPage() {
                   <span
                     className={`rounded-full px-2.5 py-1 text-xs font-bold ${
                       isApproved
-                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                        ? 'bg-mint/20 text-mint border border-mint/40'
                         : isRejected
-                        ? 'bg-orange/20 text-orange border border-orange/40'
+                        ? 'bg-coral/20 text-coral border border-coral/40'
                         : 'bg-amber/20 text-amber border border-amber/40'
                     }`}
                   >
@@ -200,7 +200,7 @@ export default function AdminPage() {
                 </div>
 
                 {p.organizerNote && (
-                  <p className="text-xs text-cream-muted italic bg-black/20 p-2.5 rounded-xl border border-cream/10">
+                  <p className="text-xs text-cream-muted italic bg-night/20 p-2.5 rounded-xl border border-cream/10">
                     Note: {p.organizerNote}
                   </p>
                 )}
@@ -225,7 +225,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         onClick={() => openReviewModal(p, 'approved')}
-                        className="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-emerald-500 active:scale-95"
+                        className="inline-flex items-center gap-1 rounded-full bg-mint px-3 py-1.5 text-xs font-bold text-night shadow hover:brightness-110 active:scale-95"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>Approve</span>
@@ -257,7 +257,7 @@ export default function AdminPage() {
         </div>
 
         {summary?.unpaidClassmates?.length === 0 ? (
-          <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-4 text-center text-xs font-bold text-emerald-400">
+          <div className="rounded-2xl border border-mint/40 bg-mint/10 p-4 text-center text-xs font-bold text-mint">
             All going classmates have verified payments!
           </div>
         ) : (
@@ -280,7 +280,7 @@ export default function AdminPage() {
           role="dialog"
           aria-modal="true"
           onClick={() => setSelectedScreenshot(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-night/90 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -291,7 +291,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setSelectedScreenshot(null)}
-                className="rounded-full p-1 text-cream hover:bg-white/10"
+                className="rounded-full p-1 text-cream hover:bg-glass"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -299,7 +299,7 @@ export default function AdminPage() {
             <img
               src={selectedScreenshot}
               alt="Transfer proof"
-              className="max-h-[75dvh] w-full object-contain bg-black"
+              className="max-h-[75dvh] w-full object-contain bg-night"
             />
           </div>
         </div>
@@ -310,7 +310,7 @@ export default function AdminPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-night/80 p-4 backdrop-blur-sm"
         >
           <div className="w-full max-w-md rounded-3xl border border-cream/20 bg-forest-light p-5 space-y-4 shadow-2xl">
             <h3 className="text-base font-extrabold text-cream">
@@ -344,8 +344,8 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={handleConfirmStatus}
-                className={`flex-1 rounded-full py-2.5 text-xs font-extrabold text-white shadow ${
-                  reviewAction === 'approved' ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-orange-600 hover:bg-orange-500'
+                className={`flex-1 rounded-full py-2.5 text-xs font-extrabold text-night shadow ${
+                  reviewAction === 'approved' ? 'bg-mint hover:brightness-110' : 'bg-coral hover:brightness-110'
                 }`}
               >
                 Confirm {reviewAction}
