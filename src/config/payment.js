@@ -17,7 +17,7 @@ export const PAYMENT_CONFIG = {
       accountNumber: '0972938910',
       accountHolder: 'Kenenisa (Class Rep)',
       qrPlaceholder: null,
-      color: 'from-blue-600 to-cyan-600',
+      color: 'from-teal to-mint',
     },
     {
       id: 'cbe',
@@ -27,7 +27,7 @@ export const PAYMENT_CONFIG = {
       accountNumber: '1000349281928',
       accountHolder: 'Kenenisa T. / ISC Committee',
       qrPlaceholder: null,
-      color: 'from-purple-700 to-indigo-900',
+      color: 'from-purple to-coral',
     },
     {
       id: 'cbe-birr',
@@ -37,7 +37,7 @@ export const PAYMENT_CONFIG = {
       accountNumber: '0972938910',
       accountHolder: 'Kenenisa (Class Rep)',
       qrPlaceholder: null,
-      color: 'from-purple-800 to-fuchsia-800',
+      color: 'from-teal to-lavender',
     },
   ],
   instructions: [
