@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Plus, Sparkles } from 'lucide-react';
+import { Check, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useChecklist } from '../hooks/useChecklist';
 import { useI18n } from '../i18n/I18nContext';
 import { useToast } from '../components/ToastContext';
@@ -8,7 +8,7 @@ import { LoadingState, ErrorState } from '../components/StatusFeedback';
 export default function PackingPage() {
   const { t, lang } = useI18n();
   const { showToast } = useToast();
-  const { items, loading, error, reload, toggleItem, addItem } = useChecklist();
+  const { items, loading, error, reload, toggleItem, addItem, deleteItem } = useChecklist();
   const [newItem, setNewItem] = useState('');
 
   if (loading) return <LoadingState />;
@@ -74,13 +74,13 @@ export default function PackingPage() {
         {items.map((item) => {
           const label = lang === 'am' && item.labelAm ? item.labelAm : item.label;
           return (
-            <li key={item.id}>
+            <li key={item.id} className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => toggleItem(item.id)}
                 role="checkbox"
                 aria-checked={item.checked}
-                className={`flex min-h-[54px] w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition active:scale-[0.99] ${
+                className={`flex min-h-[54px] flex-1 items-center gap-3 rounded-2xl border px-4 py-3 text-left transition active:scale-[0.99] ${
                   item.checked
                     ? 'border-amber/40 bg-amber/10 text-cream-muted line-through'
                     : 'border-cream/15 bg-forest-light/75 text-cream hover:border-amber/40'
@@ -97,6 +97,16 @@ export default function PackingPage() {
                 </span>
                 <span className="text-sm font-medium">{label}</span>
               </button>
+              {item.custom && (
+                <button
+                  type="button"
+                  onClick={() => deleteItem(item.id)}
+                  aria-label={`Remove ${label}`}
+                  className="flex h-[54px] w-11 shrink-0 items-center justify-center rounded-2xl border border-cream/15 bg-forest-light/65 text-cream-muted hover:border-orange/50 hover:text-orange"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
             </li>
           );
         })}
