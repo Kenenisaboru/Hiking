@@ -27,7 +27,7 @@ export default function InstallBanner() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="ios-install-title"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-night/70 p-4 sm:items-center"
         >
           <div className="w-full max-w-sm rounded-2xl border border-dashed border-amber/60 bg-forest-light p-5 text-cream shadow-2xl">
             <div className="flex items-start justify-between gap-3">
