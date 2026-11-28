@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
-import { Camera, ImagePlus } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Camera, ImagePlus, X } from 'lucide-react';
 import { usePhotos } from '../hooks/usePhotos';
 import { useI18n } from '../i18n/I18nContext';
+import { useToast } from '../components/ToastContext';
 import { LoadingState, ErrorState } from '../components/StatusFeedback';
 
-// Resize phone photos on an offscreen canvas so localStorage stays lightweight.
 function compressImage(file, maxWidth = 720, quality = 0.72) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -29,9 +29,20 @@ function compressImage(file, maxWidth = 720, quality = 0.72) {
 
 export default function GalleryPage() {
   const { t } = useI18n();
+  const { showToast } = useToast();
   const { photos, loading, error, uploading, reload, uploadPhoto } = usePhotos();
   const inputRef = useRef(null);
   const [caption, setCaption] = useState('');
+  const [activePhoto, setActivePhoto] = useState(null);
+
+  useEffect(() => {
+    if (!activePhoto) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActivePhoto(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activePhoto]);
 
   if (loading) return <LoadingState />;
   if (error && photos.length === 0) return <ErrorState message={error} onRetry={reload} />;
@@ -43,6 +54,9 @@ export default function GalleryPage() {
       const compressedUrl = await compressImage(file);
       await uploadPhoto({ url: compressedUrl, caption });
       setCaption('');
+      showToast('Photo added to gallery');
+    } catch {
+      showToast(t('common.error'), 'error');
     } finally {
       e.target.value = '';
     }
@@ -55,14 +69,14 @@ export default function GalleryPage() {
         <p className="mt-1 text-sm text-cream-muted">{t('gallery.subtitle')}</p>
       </header>
 
-      <div className="space-y-3 rounded-3xl border border-dashed border-amber/45 bg-forest-light/70 p-4">
+      <div className="space-y-3 rounded-3xl border border-dashed border-amber/45 bg-forest-light/75 p-4">
         <input
           type="text"
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
           placeholder={t('gallery.captionPrompt')}
           aria-label={t('gallery.captionPrompt')}
-          className="w-full rounded-xl border border-cream/20 bg-forest-deep/80 px-3.5 py-2.5 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+          className="w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-3.5 py-2.5 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
         />
         <input
           ref={inputRef}
@@ -75,18 +89,12 @@ export default function GalleryPage() {
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-cta-gradient px-5 py-3 text-sm font-extrabold text-forest-deep shadow transition active:scale-95 disabled:opacity-60"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-cta-gradient px-5 py-3 text-sm font-extrabold text-forest-deep shadow-lg transition active:scale-95 disabled:opacity-60"
         >
           <ImagePlus className="h-5 w-5" aria-hidden="true" />
           <span>{uploading ? t('common.loading') : t('gallery.addPhoto')}</span>
         </button>
       </div>
-
-      {error && (
-        <div role="alert" className="rounded-xl border border-orange/50 bg-orange/15 p-3 text-xs text-cream">
-          {error}
-        </div>
-      )}
 
       {photos.length === 0 ? (
         <div className="rounded-2xl border border-cream/15 bg-forest-light/60 p-8 text-center text-sm text-cream-muted">
@@ -96,23 +104,56 @@ export default function GalleryPage() {
       ) : (
         <div className="grid grid-cols-2 gap-3">
           {photos.map((photo) => (
-            <figure
+            <button
               key={photo.id}
-              className="overflow-hidden rounded-2xl border border-cream/15 bg-forest-light/70"
+              type="button"
+              onClick={() => setActivePhoto(photo)}
+              className="group overflow-hidden rounded-2xl border border-cream/15 bg-forest-light/75 text-left transition hover:border-amber/50"
             >
               <img
                 src={photo.url}
                 alt={photo.caption || 'Hiking & Campfire Night photo'}
-                className="h-36 w-full object-cover"
+                className="h-36 w-full object-cover transition duration-300 group-hover:scale-105"
                 loading="lazy"
               />
               {photo.caption && (
-                <figcaption className="truncate px-3 py-2 text-xs text-cream-muted">
+                <p className="truncate px-3 py-2 text-xs text-cream-muted">
                   {photo.caption}
-                </figcaption>
+                </p>
               )}
-            </figure>
+            </button>
           ))}
+        </div>
+      )}
+
+      {activePhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setActivePhoto(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-cream/20 bg-forest-deep shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setActivePhoto(null)}
+              aria-label={t('common.close')}
+              className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-cream hover:bg-black/80"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <img
+              src={activePhoto.url}
+              alt={activePhoto.caption || 'Hiking & Campfire Night photo'}
+              className="max-h-[75dvh] w-full object-contain bg-black"
+            />
+            {activePhoto.caption && (
+              <p className="px-4 py-3 text-sm text-cream">{activePhoto.caption}</p>
+            )}
+          </div>
         </div>
       )}
     </div>
