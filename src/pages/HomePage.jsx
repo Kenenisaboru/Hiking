@@ -12,9 +12,13 @@ import {
   MapPin,
   Sparkles,
   ArrowRight,
+  Users,
+  Backpack,
+  BarChart3,
 } from 'lucide-react';
 import { EVENT } from '../config/event';
 import { useI18n } from '../i18n/I18nContext';
+import { useRsvps } from '../hooks/useRsvps';
 
 const ACTIVITY_ICONS = {
   Bus,
@@ -37,6 +41,7 @@ function getTimeLeft(targetIso) {
 
 export default function HomePage() {
   const { t } = useI18n();
+  const { rsvps } = useRsvps();
   const [countdown, setCountdown] = useState(() => getTimeLeft(EVENT.targetIsoDate));
 
   useEffect(() => {
@@ -46,27 +51,43 @@ export default function HomePage() {
     return () => clearInterval(id);
   }, []);
 
+  const goingHeadcount = rsvps
+    .filter((r) => r.status === 'going')
+    .reduce((sum, r) => sum + 1 + (Number(r.guests) || 0), 0);
+
   return (
     <div className="space-y-5 animate-fade-up">
       {/* Hero Card */}
-      <section className="overflow-hidden rounded-3xl border border-amber/25 bg-forest-light/70 shadow-xl">
-        <div className="relative h-52 w-full sm:h-60">
+      <section className="overflow-hidden rounded-3xl border border-amber/30 bg-forest-light/75 shadow-2xl">
+        <div className="relative h-56 w-full sm:h-64">
           <img
             src={EVENT.heroImage}
             alt={`Scenic view of ${EVENT.destination} for ${EVENT.title}`}
             className="h-full w-full object-cover"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/45 to-transparent" />
-          <div className="absolute left-4 top-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber/60 bg-forest/85 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber backdrop-blur-sm">
+          <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/40 to-black/25" />
+
+          <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber/60 bg-forest/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               {EVENT.pillBadge}
             </span>
+
+            {goingHeadcount > 0 && (
+              <Link
+                to="/going"
+                className="inline-flex items-center gap-1.5 rounded-full border border-cream/20 bg-forest-deep/85 px-3 py-1 text-xs font-bold text-cream backdrop-blur-md transition hover:border-amber"
+              >
+                <Users className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
+                <span>{goingHeadcount} {t('going.totalGoing')}</span>
+              </Link>
+            )}
           </div>
-          <div className="absolute bottom-3 left-4 right-4 flex items-center gap-1.5 text-xs font-semibold text-cream">
-            <MapPin className="h-4 w-4 text-amber shrink-0" aria-hidden="true" />
-            <span>
+
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-deep/80 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
+              <MapPin className="h-3.5 w-3.5 text-amber shrink-0" aria-hidden="true" />
               {t('home.destinationLabel')}: {EVENT.destination}
             </span>
           </div>
@@ -78,7 +99,9 @@ export default function HomePage() {
           </h1>
           <p className="font-serif text-lg italic text-amber">{EVENT.tagline}</p>
           <p className="text-sm leading-relaxed text-cream-muted">{EVENT.intro}</p>
-          <p className="text-sm font-semibold text-amber-soft">{EVENT.highlight}</p>
+          <p className="border-l-2 border-amber pl-3 text-sm font-semibold text-amber-soft">
+            {EVENT.highlight}
+          </p>
         </div>
       </section>
 
@@ -87,24 +110,25 @@ export default function HomePage() {
         {EVENT.activities.map((act) => {
           const Icon = ACTIVITY_ICONS[act.icon] || Flame;
           return (
-            <div
+            <Link
               key={act.id}
-              className="flex flex-col items-center gap-1.5 text-center"
+              to="/schedule"
+              className="group flex flex-col items-center gap-1.5 text-center"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-amber/60 bg-forest-light/80 text-amber shadow-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-amber/55 bg-forest-light/85 text-amber shadow-sm transition group-hover:scale-105 group-hover:bg-amber group-hover:text-forest-deep">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-medium leading-tight text-cream-muted">
+              <span className="text-[11px] font-medium leading-tight text-cream-muted group-hover:text-cream">
                 {t(act.labelKey)}
               </span>
-            </div>
+            </Link>
           );
         })}
       </section>
 
       {/* Dashed-Border Info Cards */}
       <section aria-label="Event key details" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/60 p-4">
+        <div className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/65 p-4 backdrop-blur-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber">
             <Calendar className="h-4 w-4" aria-hidden="true" />
             <span>{t('home.dateLabel')}</span>
@@ -117,7 +141,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/60 p-4">
+        <div className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/65 p-4 backdrop-blur-sm">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber">
             <Clock className="h-4 w-4" aria-hidden="true" />
             <span>{t('home.timeLabel')}</span>
@@ -129,7 +153,7 @@ export default function HomePage() {
 
         <a
           href={`tel:${EVENT.contact.replace(/[^+\d]/g, '')}`}
-          className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/60 p-4 transition hover:border-amber"
+          className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/65 p-4 backdrop-blur-sm transition hover:border-amber hover:bg-forest-light"
         >
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber">
             <Phone className="h-4 w-4" aria-hidden="true" />
@@ -144,9 +168,9 @@ export default function HomePage() {
       {/* Live Countdown */}
       <section
         aria-label={t('home.countdownTitle')}
-        className="rounded-2xl border border-cream/15 bg-forest-light/70 p-4 text-center"
+        className="rounded-3xl border border-cream/15 bg-forest-light/75 p-4 text-center shadow-lg"
       >
-        <p className="text-xs font-bold uppercase tracking-wider text-amber">
+        <p className="text-xs font-bold uppercase tracking-widest text-amber">
           {t('home.countdownTitle')}
         </p>
         <p className="mt-0.5 text-xs text-cream-muted">
@@ -163,12 +187,12 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl bg-forest-deep/80 py-2.5 border border-cream/10"
+                className="rounded-2xl border border-cream/10 bg-forest-deep/85 py-3 shadow-inner"
               >
-                <div className="text-xl font-extrabold tabular-nums text-amber">
+                <div className="text-2xl font-extrabold tabular-nums text-amber">
                   {String(item.val).padStart(2, '0')}
                 </div>
-                <div className="text-[11px] font-medium text-cream-muted">
+                <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-cream-muted">
                   {item.label}
                 </div>
               </div>
@@ -181,15 +205,37 @@ export default function HomePage() {
         )}
       </section>
 
+      {/* Quick Shortcuts */}
+      <section className="grid grid-cols-2 gap-3">
+        <Link
+          to="/packing"
+          className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-forest-light/65 p-3.5 transition hover:border-amber/50"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber">
+            <Backpack className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="text-sm font-bold text-cream">{t('nav.packing')}</span>
+        </Link>
+        <Link
+          to="/polls"
+          className="flex items-center gap-3 rounded-2xl border border-cream/15 bg-forest-light/65 p-3.5 transition hover:border-amber/50"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange/15 text-orange">
+            <BarChart3 className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="text-sm font-bold text-cream">{t('nav.polls')}</span>
+        </Link>
+      </section>
+
       {/* Gradient CTA Banner */}
-      <section className="rounded-3xl bg-cta-gradient p-5 text-forest-deep shadow-lg">
+      <section className="rounded-3xl bg-cta-gradient p-5 text-forest-deep shadow-xl">
         <h2 className="text-xl font-extrabold">{EVENT.heading}</h2>
         <p className="mt-1 text-sm font-medium text-forest-deep/90">
           {EVENT.tagline}
         </p>
         <Link
           to="/rsvp"
-          className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-forest-deep px-6 py-3 text-sm font-bold text-cream shadow transition hover:bg-forest active:scale-95"
+          className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-forest-deep px-6 py-3 text-sm font-bold text-cream shadow-md transition hover:bg-forest active:scale-95"
         >
           <span>{t('home.ctaButton')}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
