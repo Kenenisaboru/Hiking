@@ -1,13 +1,11 @@
 {
   "nav": {
     "home": "Home",
+    "about": "About",
+    "pay": "Pay",
     "rsvp": "RSVP",
-    "going": "Going",
-    "schedule": "Plan",
-    "packing": "Pack",
-    "polls": "Polls",
-    "gallery": "Photos",
-    "more": "More"
+    "more": "More",
+    "admin": "Admin"
   },
   "common": {
     "loading": "Loading...",
@@ -17,7 +15,8 @@
     "installApp": "Install App",
     "iosInstallTitle": "Install on iPhone / iPad",
     "iosInstallSteps": "Tap Share in Safari, then choose \"Add to Home Screen\".",
-    "close": "Close"
+    "close": "Close",
+    "copied": "Copied to clipboard!"
   },
   "home": {
     "destinationLabel": "Destination",
@@ -30,7 +29,62 @@
     "mins": "Mins",
     "secs": "Secs",
     "eventStarted": "Adventure Day is Here!",
-    "ctaButton": "Confirm Your Spot"
+    "ctaButton": "Confirm Your Spot",
+    "payQuickBtn": "Pay Your Share",
+    "rsvpQuickBtn": "RSVP Now"
+  },
+  "about": {
+    "title": "About The Hike",
+    "subtitle": "What to expect, what to bring, and key trip guidelines",
+    "storyBadge": "Class Trip Story",
+    "expectTitle": "What To Expect",
+    "includedTitle": "What's Included",
+    "bringTitle": "What To Bring",
+    "rulesTitle": "Rules & Safety Tips",
+    "committeeTitle": "Organizing Committee",
+    "faqTitle": "Frequently Asked Questions"
+  },
+  "pay": {
+    "title": "Pay Your Share",
+    "subtitle": "Deposit your contribution and submit confirmation screenshot",
+    "feeNotice": "{amount} {currency} per student",
+    "deadlineNotice": "Deadline: {date}",
+    "accountsTitle": "Official Payment Accounts",
+    "formTitle": "Submit Payment Verification",
+    "fullName": "Full Name",
+    "phone": "Phone Number",
+    "amountPaid": "Amount Paid ({currency})",
+    "paymentMethod": "Payment Method",
+    "reference": "Transaction / Reference Number",
+    "screenshot": "Upload Screenshot (Proof of Transfer)",
+    "compressing": "Compressing screenshot...",
+    "submit": "Submit Payment Proof",
+    "submitting": "Submitting...",
+    "myPaymentsTitle": "My Payment Status",
+    "noPayments": "No payments recorded on this device yet.",
+    "statuses": {
+      "pending": "Under Review (Pending)",
+      "approved": "Approved & Confirmed",
+      "rejected": "Needs Attention (Rejected)"
+    }
+  },
+  "admin": {
+    "title": "Organizer Dashboard",
+    "subtitle": "Manage and approve classmate payment submissions",
+    "collected": "Total Collected",
+    "expected": "Expected Total",
+    "approved": "Approved",
+    "pending": "Pending Review",
+    "rejected": "Rejected",
+    "unpaidTitle": "Classmates Going (Not Yet Paid)",
+    "allPaid": "All going classmates have confirmed payments!",
+    "table": {
+      "student": "Student",
+      "method": "Method & Ref",
+      "amount": "Amount",
+      "screenshot": "Proof",
+      "actions": "Actions"
+    }
   },
   "activities": {
     "travel": "Travel",
@@ -40,8 +94,8 @@
     "music": "Music & Games"
   },
   "rsvp": {
-    "title": "RSVP Now",
-    "subtitle": "Let the class know if you are joining the Harar trip.",
+    "title": "Trip RSVP",
+    "subtitle": "Confirm your attendance so the committee reserves your seat",
     "nameLabel": "Your Full Name",
     "namePlaceholder": "e.g., Abebe Kebede",
     "statusLabel": "Are you coming?",
@@ -100,8 +154,8 @@
     "captionPrompt": "Short caption (optional)"
   },
   "more": {
-    "title": "Quick Actions",
-    "subtitle": "Contact, directions, calendar & language",
+    "title": "More Trip Tools & Hub",
+    "subtitle": "Timeline, packing, polls, gallery, contacts & offline tools",
     "call": "Call Organizer",
     "whatsapp": "Message on WhatsApp",
     "telegram": "Open Telegram",
