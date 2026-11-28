@@ -131,7 +131,7 @@ export default function GalleryPage() {
           role="dialog"
           aria-modal="true"
           onClick={() => setActivePhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-night/85 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -141,14 +141,14 @@ export default function GalleryPage() {
               type="button"
               onClick={() => setActivePhoto(null)}
               aria-label={t('common.close')}
-              className="absolute right-3 top-3 z-10 rounded-full bg-black/60 p-2 text-cream hover:bg-black/80"
+              className="absolute right-3 top-3 z-10 rounded-full bg-night/60 p-2 text-cream hover:bg-night/80"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
             <img
               src={activePhoto.url}
               alt={activePhoto.caption || 'Hiking & Campfire Night photo'}
-              className="max-h-[75dvh] w-full object-contain bg-black"
+              className="max-h-[75dvh] w-full object-contain bg-night"
             />
             <div className="flex items-center justify-between gap-3 px-4 py-3">
               <p className="truncate text-sm text-cream">
