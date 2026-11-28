@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Mountain,
   Footprints,
@@ -13,6 +14,11 @@ import {
   ChevronDown,
   Phone,
   Sparkles,
+  Users,
+  HeartHandshake,
+  GraduationCap,
+  Image as ImageIcon,
+  ArrowRight,
 } from 'lucide-react';
 import { ABOUT_TRIP } from '../config/about';
 import { useI18n } from '../i18n/I18nContext';
@@ -28,7 +34,7 @@ const ICONS = {
 };
 
 export default function AboutPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [openFaq, setOpenFaq] = useState(null);
 
   const toggleFaq = (idx) => {
@@ -39,25 +45,134 @@ export default function AboutPage() {
     <div className="space-y-6 animate-fade-up">
       {/* Header */}
       <header className="space-y-1">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-amber/40 bg-amber/10 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-amber">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-coral/40 bg-coral/10 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-coral">
+          <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t('about.storyBadge')}</span>
         </div>
         <h1 className="text-2xl font-extrabold text-cream sm:text-3xl">{t('about.title')}</h1>
         <p className="text-sm text-cream-muted">{t('about.subtitle')}</p>
       </header>
 
-      {/* The Story */}
-      <section className="rounded-3xl border border-cream/15 bg-forest-light/75 p-5 shadow-lg space-y-3">
-        <h2 className="text-lg font-bold text-amber">{ABOUT_TRIP.story.heading}</h2>
-        <p className="text-sm leading-relaxed text-cream/90">{ABOUT_TRIP.story.p1}</p>
-        <p className="text-sm leading-relaxed text-cream/90">{ABOUT_TRIP.story.p2}</p>
-        <div className="rounded-2xl border border-amber/30 bg-forest-deep/60 p-3 text-xs font-medium text-amber">
-          {ABOUT_TRIP.story.audience}
+      {/* ==================== 1. OUR STORY (AT THE TOP) ==================== */}
+      <section className="relative overflow-hidden rounded-3xl border border-dashed border-amber/40 bg-surface p-6 shadow-2xl space-y-4">
+        {/* Soft campfire background glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 h-44 w-72 rounded-full bg-closing-glow blur-2xl"
+        />
+
+        <div className="relative z-10 space-y-3">
+          <div className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-coral/20 text-coral">
+              <Flame className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <h2 className="text-xl font-extrabold text-cream sm:text-2xl">
+              {t('about.storySectionTitle')}
+            </h2>
+          </div>
+
+          <div className="space-y-3 text-sm leading-relaxed text-cream/90 font-normal">
+            <p className="first-letter:text-2xl first-letter:font-bold first-letter:text-amber first-letter:mr-0.5">
+              {ABOUT_TRIP.story.p1}
+            </p>
+            <p>
+              {ABOUT_TRIP.story.p2}
+            </p>
+            <p className="border-l-2 border-amber/70 pl-3.5 text-amber-soft font-medium italic">
+              {ABOUT_TRIP.story.p3}
+            </p>
+          </div>
+
+          {/* Large Amber Closing Line with Campfire Glow */}
+          <div className="pt-3 pb-1 text-center">
+            <p className="font-serif text-xl sm:text-2xl font-extrabold italic bg-title-gradient bg-clip-text text-transparent tracking-wide">
+              "{t('about.closingLine')}"
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* What To Expect */}
+      {/* ==================== 2. WHO IS INVITED CARD ==================== */}
+      <section className="rounded-3xl border border-cream/15 bg-forest-light/75 p-5 shadow-lg">
+        <div className="flex items-start gap-3.5">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber/40 bg-forest-deep text-amber shadow-sm">
+            <Users className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-amber">
+              {t('about.whoIsInvitedTitle')}
+            </p>
+            <p className="text-base font-extrabold text-cream mt-0.5">
+              {t('about.whoIsInvitedText')}
+            </p>
+            <p className="text-xs text-cream-muted mt-1 leading-relaxed">
+              {ABOUT_TRIP.story.whoIsInvitedSubtitle}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== 3. WHY THIS TRIP MATTERS ROW ==================== */}
+      <section className="space-y-3">
+        <h3 className="text-base font-extrabold text-cream flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-amber" aria-hidden="true" />
+          <span>{t('about.whyMattersTitle')}</span>
+        </h3>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="rounded-2xl border border-cream/15 bg-forest-light/70 p-4 transition hover:border-amber/40">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber/15 text-amber mb-2.5">
+              <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
+            </div>
+            <p className="text-sm font-bold text-cream">{t('about.whyMatters1')}</p>
+            <p className="mt-1 text-xs text-cream-muted leading-relaxed">{t('about.whyMatters1Desc')}</p>
+          </div>
+
+          <div className="rounded-2xl border border-cream/15 bg-forest-light/70 p-4 transition hover:border-amber/40">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange/15 text-orange mb-2.5">
+              <HeartHandshake className="h-4.5 w-4.5" aria-hidden="true" />
+            </div>
+            <p className="text-sm font-bold text-cream">{t('about.whyMatters2')}</p>
+            <p className="mt-1 text-xs text-cream-muted leading-relaxed">{t('about.whyMatters2Desc')}</p>
+          </div>
+
+          <div className="rounded-2xl border border-cream/15 bg-forest-light/70 p-4 transition hover:border-amber/40">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber/15 text-amber mb-2.5">
+              <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
+            </div>
+            <p className="text-sm font-bold text-cream">{t('about.whyMatters3')}</p>
+            <p className="mt-1 text-xs text-cream-muted leading-relaxed">{t('about.whyMatters3Desc')}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== 4. MEMORY WALL TEASER ==================== */}
+      <section className="rounded-3xl border border-dashed border-amber/50 bg-forest-light/75 p-5 shadow-md">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber">
+              <ImageIcon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-amber">
+                {t('about.memoryWallTitle')}
+              </p>
+              <p className="text-sm font-extrabold text-cream">
+                {t('about.memoryWallText')}
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/more"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cta-gradient px-3.5 py-2 text-xs font-extrabold text-forest-deep shadow transition hover:brightness-105 active:scale-95"
+          >
+            <span>{t('about.memoryWallAction')}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* ==================== 5. WHAT TO EXPECT ==================== */}
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-cream">{t('about.expectTitle')}</h2>
         <div className="grid grid-cols-1 gap-2.5">
@@ -90,23 +205,21 @@ export default function AboutPage() {
 
       {/* What's Included vs What To Bring */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {/* Included */}
-        <div className="rounded-3xl border border-emerald-500/30 bg-forest-light/75 p-5 shadow-md space-y-3">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-emerald-400">
+        <div className="rounded-3xl border border-mint/30 bg-forest-light/75 p-5 shadow-md space-y-3">
+        <div className="flex items-center gap-2 text-sm font-extrabold text-mint">
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span>{t('about.includedTitle')}</span>
           </div>
           <ul className="space-y-2 text-xs leading-relaxed text-cream/90">
             {ABOUT_TRIP.included.map((inc, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-mint shrink-0" />
                 <span>{inc}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Bring */}
         <div className="rounded-3xl border border-amber/35 bg-forest-light/75 p-5 shadow-md space-y-3">
           <div className="flex items-center gap-2 text-sm font-extrabold text-amber">
             <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
