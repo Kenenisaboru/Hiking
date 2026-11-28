@@ -140,7 +140,7 @@ export default function PayPage() {
         <div className="rounded-2xl border border-dashed border-amber/60 bg-forest-light/80 p-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-amber">Contribution Share</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-mint">Contribution Share</p>
               <p className="text-xl font-extrabold text-cream">
                 {PAYMENT_CONFIG.feePerStudent} {PAYMENT_CONFIG.currency}
               </p>
@@ -190,7 +190,7 @@ export default function PayPage() {
                   aria-label={`Copy ${acc.name} number`}
                   className={`inline-flex shrink-0 min-h-[42px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
                     isCopied
-                      ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                      ? 'bg-mint/20 text-mint border border-mint/40'
                       : 'border border-amber/40 bg-forest-deep text-amber hover:bg-amber hover:text-forest-deep'
                   }`}
                 >
@@ -221,7 +221,7 @@ export default function PayPage() {
         {submittedSuccess && (
           <div
             role="status"
-            className="flex items-center gap-2.5 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 p-4 text-sm font-semibold text-emerald-300"
+            className="flex items-center gap-2.5 rounded-2xl border border-mint/50 bg-mint/15 p-4 text-sm font-semibold text-mint"
           >
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span>Payment submitted! The organizing committee will review and confirm your status below.</span>
@@ -350,7 +350,7 @@ export default function PayPage() {
             </button>
 
             {screenshotUrl && (
-              <div className="mt-3 relative rounded-2xl overflow-hidden border border-cream/20 bg-black/40 p-2">
+              <div               className="mt-3 relative rounded-2xl overflow-hidden border border-cream/20 bg-night/40 p-2">
                 <img
                   src={screenshotUrl}
                   alt="Transfer screenshot preview"
@@ -402,17 +402,17 @@ export default function PayPage() {
                   key={p.id}
                   className={`rounded-2xl border p-4 transition ${
                     isApproved
-                      ? 'border-emerald-500/40 bg-emerald-950/20'
+                      ? 'border-mint/40 bg-mint/10'
                       : isRejected
-                      ? 'border-orange/50 bg-orange/10'
+                      ? 'border-coral/50 bg-coral/10'
                       : 'border-amber/40 bg-forest-light/75'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      {isApproved && <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />}
+                      {isApproved && <CheckCircle2 className="h-5 w-5 text-mint shrink-0" />}
                       {isPending && <Clock className="h-5 w-5 text-amber shrink-0 animate-pulse" />}
-                      {isRejected && <XCircle className="h-5 w-5 text-orange shrink-0" />}
+                      {isRejected && <XCircle className="h-5 w-5 text-coral shrink-0" />}
                       <span className="font-bold text-cream">
                         {p.amount} {PAYMENT_CONFIG.currency}
                       </span>
@@ -421,9 +421,9 @@ export default function PayPage() {
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
                         isApproved
-                          ? 'bg-emerald-500/20 text-emerald-400'
+                          ? 'bg-mint/20 text-mint'
                           : isRejected
-                          ? 'bg-orange/20 text-orange'
+                          ? 'bg-coral/20 text-coral'
                           : 'bg-amber/20 text-amber'
                       }`}
                     >
