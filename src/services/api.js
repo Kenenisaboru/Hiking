@@ -1,111 +1,151 @@
-// Phase 1 Data Layer — localStorage + seed data with async network simulation.
-// In Phase 2, replace the body of these functions with fetch() calls to your backend API
-// without changing any UI components or hooks.
+// Phase 2 Data Layer: Connects to Node.js/Express + MongoDB REST API.
+// Exactly matches previous function names and return shapes.
+// Supports automatic IndexedDB offline queuing and deviceId persistence.
+
+import {
+  enqueueOfflineAction,
+  getQueuedActions,
+  removeQueuedAction,
+} from './offlineQueue';
+
+// API base URL configured via environment variable (defaults to /api/v1 for production or proxy)
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1').replace(/\/+$/, '');
 
 const KEYS = {
-  rsvps: 'hcn_rsvps_v1',
+  deviceId: 'hcn_device_id_v2',
   myRsvpId: 'hcn_my_rsvp_id_v1',
-  polls: 'hcn_polls_v1',
-  pollVotes: 'hcn_poll_votes_v1',
-  photos: 'hcn_photos_v1',
+  adminToken: 'hcn_admin_jwt_v1',
   checklist: 'hcn_checklist_v1',
 };
 
-const SEED_RSVPS = [
-  {
-    id: 'rsvp-1',
-    name: 'Kenenisa T.',
-    status: 'going',
-    guests: 0,
-    note: 'Bringing my acoustic guitar for the campfire!',
-    createdAt: '2026-11-20T09:00:00Z',
-  },
-  {
-    id: 'rsvp-2',
-    name: 'Selamawit B.',
-    status: 'going',
-    guests: 1,
-    note: 'So excited after mid-exams!',
-    createdAt: '2026-11-21T12:30:00Z',
-  },
-  {
-    id: 'rsvp-3',
-    name: 'Dawit M.',
-    status: 'maybe',
-    guests: 0,
-    note: 'Confirming Friday evening.',
-    createdAt: '2026-11-22T15:15:00Z',
-  },
-];
-
-const SEED_POLLS = [
-  {
-    id: 'poll-food',
-    question: 'What should we prioritize for dinner & snacks?',
-    questionAm: 'ለእራት እና ለመክሰስ የቱ ይቅደም?',
-    options: [
-      { id: 'f1', label: 'BBQ & Roasted Corn', votes: 14 },
-      { id: 'f2', label: 'Traditional Injera & Tibs', votes: 19 },
-      { id: 'f3', label: 'Sandwiches, Fruit & Hot Tea', votes: 8 },
-    ],
-  },
-  {
-    id: 'poll-music',
-    question: 'Campfire Music Vibe',
-    questionAm: 'የእሳት ዳር ሙዚቃ ምርጫ',
-    options: [
-      { id: 'm1', label: 'Ethiopian Classics & Acoustic', votes: 18 },
-      { id: 'm2', label: 'Afrobeats & Dance Mix', votes: 12 },
-      { id: 'm3', label: 'Chill Lo-Fi & Sing-along', votes: 9 },
-    ],
-  },
-];
-
-const SEED_CHECKLIST = [
-  { id: 'c1', label: 'Warm jacket / hoodie for Harar night', labelAm: 'ለሐረር ምሽት ሞቅ ያለ ጃኬት', checked: false },
-  { id: 'c2', label: 'Comfortable hiking shoes & extra socks', labelAm: 'ምቹ የእግር ጉዞ ጫማ እና ካልሲ', checked: false },
-  { id: 'c3', label: 'Reusable water bottle (2L+)', labelAm: 'የውሃ ጠርሙስ (2 ሊትር+)', checked: false },
-  { id: 'c4', label: 'Power bank & charging cable', labelAm: 'ፓወር ባንክ እና ቻርጀር', checked: false },
-  { id: 'c5', label: 'Flashlight or headlamp', labelAm: 'ባትሪ / የጭንቅላት መብራት', checked: false },
-  { id: 'c6', label: 'Sleeping bag or light blanket', labelAm: 'መኝታ ከረጢት ወይም ብርድ ልብስ', checked: false },
-  { id: 'c7', label: 'Student ID & personal meds', labelAm: 'የተማሪ መታወቂያ እና የግል መድሃኒት', checked: false },
-];
-
-const SEED_PHOTOS = [
-  {
-    id: 'photo-1',
-    url: '/images/harar.webp',
-    caption: 'Harar hills & campfire vibes',
-    createdAt: '2026-11-20T10:00:00Z',
-  },
-];
-
-const delay = (ms = 120) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function readStore(key, fallback) {
+// Retrieve or generate persistent UUID deviceId
+export function getDeviceId() {
   try {
-    const raw = localStorage.getItem(key);
-    if (!raw) {
-      localStorage.setItem(key, JSON.stringify(fallback));
-      return structuredClone(fallback);
+    let id = localStorage.getItem(KEYS.deviceId);
+    if (!id) {
+      id = (typeof crypto !== 'undefined' && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `dev-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+      localStorage.setItem(KEYS.deviceId, id);
     }
-    return JSON.parse(raw);
+    return id;
   } catch {
-    return structuredClone(fallback);
+    return 'fallback-device-id';
   }
 }
 
-function writeStore(key, value) {
+export function getAdminToken() {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (err) {
-    throw new Error('Storage is full or unavailable on this device.');
+    return localStorage.getItem(KEYS.adminToken);
+  } catch {
+    return null;
   }
 }
 
+export function setAdminToken(token) {
+  try {
+    if (token) localStorage.setItem(KEYS.adminToken, token);
+    else localStorage.removeItem(KEYS.adminToken);
+  } catch {
+    // Ignore
+  }
+}
+
+// Unified fetch wrapper with timeout, headers, and error handling
+async function request(endpoint, options = {}) {
+  const url = `${API_BASE}${endpoint}`;
+  const headers = new Headers(options.headers || {});
+
+  headers.set('x-device-id', getDeviceId());
+
+  const token = getAdminToken();
+  if (token && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  // Set JSON Content-Type unless body is FormData (multipart upload)
+  if (!(options.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 12000); // 12s timeout
+
+  try {
+    const res = await fetch(url, {
+      ...options,
+      headers,
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    const isJson = res.headers.get('content-type')?.includes('application/json');
+    const data = isJson ? await res.json() : null;
+
+    if (!res.ok) {
+      const errorMsg = data?.message || `Request failed with status ${res.status}`;
+      const err = new Error(errorMsg);
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+
+    return data?.data !== undefined ? data.data : data;
+  } catch (err) {
+    clearTimeout(timeoutId);
+    if (err.name === 'AbortError') {
+      throw new Error('Connection timed out. The server might be waking up or slow.');
+    }
+    throw err;
+  }
+}
+
+// ==================== OFFLINE SYNC DISPATCHER ====================
+async function flushOfflineQueue() {
+  if (!navigator.onLine) return;
+  const queued = await getQueuedActions();
+  if (!queued.length) return;
+
+  for (const item of queued) {
+    try {
+      if (item.type === 'rsvp') {
+        await request('/rsvps', {
+          method: 'POST',
+          body: JSON.stringify(item.payload),
+        });
+        await removeQueuedAction(item.queueId);
+      } else if (item.type === 'payment') {
+        const formData = new FormData();
+        Object.entries(item.payload).forEach(([k, v]) => {
+          if (v !== undefined && v !== null) formData.append(k, v);
+        });
+        await request('/payments', {
+          method: 'POST',
+          body: formData,
+        });
+        await removeQueuedAction(item.queueId);
+      }
+    } catch {
+      // Keep in queue for next sync attempt
+    }
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', flushOfflineQueue);
+  setTimeout(flushOfflineQueue, 2000);
+}
+
+// ==================== RSVPS ====================
 export async function getRsvps() {
-  await delay();
-  return readStore(KEYS.rsvps, SEED_RSVPS);
+  try {
+    return await request('/rsvps');
+  } catch (err) {
+    // Fallback to local storage if server unreachable
+    const raw = localStorage.getItem('hcn_rsvps_v1');
+    if (raw) return JSON.parse(raw);
+    throw err;
+  }
 }
 
 export function getMyRsvpId() {
@@ -116,157 +156,246 @@ export function getMyRsvpId() {
   }
 }
 
-export async function addRsvp({ name, status, guests = 0, note = '' }) {
-  await delay(160);
-  const trimmedName = String(name || '').trim();
-  if (!trimmedName) {
-    throw new Error('Name is required.');
-  }
-  const list = readStore(KEYS.rsvps, SEED_RSVPS);
-  const entry = {
-    id: `rsvp-${Date.now()}`,
-    name: trimmedName,
-    status,
-    guests: Math.max(0, Math.min(10, Number(guests) || 0)),
-    note: String(note || '').trim(),
-    createdAt: new Date().toISOString(),
-  };
-  const updated = [entry, ...list];
-  writeStore(KEYS.rsvps, updated);
+export async function addRsvp(payload) {
   try {
-    localStorage.setItem(KEYS.myRsvpId, entry.id);
-  } catch {
-    // Ignore storage errors
+    const result = await request('/rsvps', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    if (result?.id) {
+      try {
+        localStorage.setItem(KEYS.myRsvpId, result.id);
+      } catch {}
+    }
+    return result;
+  } catch (err) {
+    // Offline Queue support
+    if (!navigator.onLine || err.message?.includes('Failed to fetch')) {
+      const localEntry = {
+        id: `rsvp-offline-${Date.now()}`,
+        name: payload.name,
+        status: payload.status,
+        guests: payload.guests || 0,
+        note: payload.note || '',
+        createdAt: new Date().toISOString(),
+        waitingToSync: true,
+      };
+      await enqueueOfflineAction({ type: 'rsvp', payload });
+      return localEntry;
+    }
+    throw err;
   }
-  return entry;
 }
 
-export async function updateRsvp(id, { name, status, guests = 0, note = '' }) {
-  await delay(140);
-  const trimmedName = String(name || '').trim();
-  if (!trimmedName) {
-    throw new Error('Name is required.');
+export async function updateRsvp(id, payload) {
+  return addRsvp(payload);
+}
+
+// ==================== PAYMENTS ====================
+export async function getPayments() {
+  return request('/payments');
+}
+
+export async function getMyPayments() {
+  try {
+    const payments = await request('/payments/my');
+    // Also include any queued unsynced payment
+    const queued = await getQueuedActions();
+    const offlinePayments = queued
+      .filter((q) => q.type === 'payment')
+      .map((q) => ({
+        id: `offline-${q.queueId}`,
+        fullName: q.payload.fullName,
+        phone: q.payload.phone,
+        amount: q.payload.amount,
+        method: q.payload.method,
+        reference: q.payload.reference,
+        status: 'pending',
+        organizerNote: 'Waiting to sync with server when online.',
+        waitingToSync: true,
+        submittedAt: q.queuedAt,
+      }));
+    return [...offlinePayments, ...payments];
+  } catch (err) {
+    const queued = await getQueuedActions();
+    return queued
+      .filter((q) => q.type === 'payment')
+      .map((q) => ({
+        id: `offline-${q.queueId}`,
+        fullName: q.payload.fullName,
+        phone: q.payload.phone,
+        amount: q.payload.amount,
+        method: q.payload.method,
+        reference: q.payload.reference,
+        status: 'pending',
+        organizerNote: 'Offline — Waiting to sync.',
+        waitingToSync: true,
+        submittedAt: q.queuedAt,
+      }));
   }
-  const list = readStore(KEYS.rsvps, SEED_RSVPS);
-  let updatedEntry = null;
-  const updated = list.map((item) => {
-    if (item.id !== id) return item;
-    updatedEntry = {
-      ...item,
-      name: trimmedName,
-      status,
-      guests: Math.max(0, Math.min(10, Number(guests) || 0)),
-      note: String(note || '').trim(),
-      updatedAt: new Date().toISOString(),
-    };
-    return updatedEntry;
+}
+
+export async function submitPayment({ fullName, phone, amount, method, reference, screenshotUrl }) {
+  const formData = new FormData();
+  formData.append('fullName', fullName);
+  formData.append('phone', phone);
+  formData.append('amount', String(amount));
+  formData.append('method', method);
+  formData.append('reference', reference);
+
+  // Convert base64 screenshotUrl to Blob if present
+  if (screenshotUrl && screenshotUrl.startsWith('data:image/')) {
+    try {
+      const [header, base64] = screenshotUrl.split(',');
+      const mime = header.match(/:(.*?);/)[1];
+      const binary = atob(base64);
+      const array = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) array[i] = binary.charCodeAt(i);
+      const blob = new Blob([array], { type: mime });
+      formData.append('screenshot', blob, 'screenshot.jpg');
+    } catch {
+      // Continue without screenshot if conversion fails
+    }
+  }
+
+  try {
+    return await request('/payments', {
+      method: 'POST',
+      body: formData,
+    });
+  } catch (err) {
+    if (!navigator.onLine || err.message?.includes('Failed to fetch')) {
+      await enqueueOfflineAction({
+        type: 'payment',
+        payload: { fullName, phone, amount, method, reference },
+      });
+      return {
+        id: `pay-offline-${Date.now()}`,
+        fullName,
+        phone,
+        amount,
+        method,
+        reference,
+        status: 'pending',
+        organizerNote: 'Offline — Waiting to sync.',
+        waitingToSync: true,
+        submittedAt: new Date().toISOString(),
+      };
+    }
+    throw err;
+  }
+}
+
+export async function updatePaymentStatus(paymentId, status, organizerNote = '') {
+  return request(`/payments/${paymentId}/review`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status, organizerNote }),
   });
-  if (!updatedEntry) {
-    return addRsvp({ name, status, guests, note });
-  }
-  writeStore(KEYS.rsvps, updated);
-  return updatedEntry;
 }
 
+export async function getPaymentSummary() {
+  return request('/payments/summary');
+}
+
+// ==================== POLLS ====================
 export async function getPolls() {
-  await delay();
-  const polls = readStore(KEYS.polls, SEED_POLLS);
-  const userVotes = readStore(KEYS.pollVotes, {});
-  return { polls, userVotes };
+  return request('/polls');
 }
 
 export async function votePoll(pollId, optionId) {
-  await delay(120);
-  const polls = readStore(KEYS.polls, SEED_POLLS);
-  const userVotes = readStore(KEYS.pollVotes, {});
-  const previousOptionId = userVotes[pollId];
-
-  const updatedPolls = polls.map((poll) => {
-    if (poll.id !== pollId) return poll;
-    return {
-      ...poll,
-      options: poll.options.map((opt) => {
-        let nextVotes = opt.votes;
-        if (opt.id === previousOptionId) nextVotes = Math.max(0, nextVotes - 1);
-        if (opt.id === optionId) nextVotes += 1;
-        return { ...opt, votes: nextVotes };
-      }),
-    };
+  return request('/polls/vote', {
+    method: 'POST',
+    body: JSON.stringify({ pollId, optionId }),
   });
-
-  const nextUserVotes = { ...userVotes, [pollId]: optionId };
-  writeStore(KEYS.polls, updatedPolls);
-  writeStore(KEYS.pollVotes, nextUserVotes);
-  return { polls: updatedPolls, userVotes: nextUserVotes };
 }
 
+// ==================== PHOTOS ====================
+export async function getPhotos() {
+  return request('/photos');
+}
+
+export async function addPhoto({ url, caption = '' }) {
+  const formData = new FormData();
+  formData.append('caption', caption);
+
+  if (url && url.startsWith('data:image/')) {
+    const [header, base64] = url.split(',');
+    const mime = header.match(/:(.*?);/)[1];
+    const binary = atob(base64);
+    const array = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) array[i] = binary.charCodeAt(i);
+    const blob = new Blob([array], { type: mime });
+    formData.append('photo', blob, 'photo.webp');
+  }
+
+  return request('/photos', {
+    method: 'POST',
+    body: formData,
+  });
+}
+
+export async function removePhoto(photoId) {
+  return request(`/photos/${photoId}`, {
+    method: 'DELETE',
+  });
+}
+
+// ==================== PACKING CHECKLIST (Device Storage) ====================
+const SEED_CHECKLIST = [
+  { id: 'c1', label: 'Warm jacket / hoodie for Harar night', labelAm: 'ለሐረር ምሽት ሞቅ ያለ ጃኬት', checked: false },
+  { id: 'c2', label: 'Comfortable hiking shoes & extra socks', labelAm: 'ምቹ የእግር ጉዞ ጫማ እና ካልሲ', checked: false },
+  { id: 'c3', label: 'Reusable water bottle (2L+)', labelAm: 'የውሃ ጠርሙስ (2 ሊትር+)', checked: false },
+  { id: 'c4', label: 'Power bank & charging cable', labelAm: 'ፓወር ባንክ እና ቻርጀር', checked: false },
+  { id: 'c5', label: 'Flashlight or headlamp', labelAm: 'ባትሪ / የጭንቅላት መብራት', checked: false },
+  { id: 'c6', label: 'Sleeping bag or light blanket', labelAm: 'መኝታ ከረጢት ወይም ብርድ ልብስ', checked: false },
+  { id: 'c7', label: 'Student ID & personal meds', labelAm: 'የተማሪ መታወቂያ እና የግል መድሃኒት', checked: false },
+];
+
 export async function getChecklist() {
-  await delay(80);
-  return readStore(KEYS.checklist, SEED_CHECKLIST);
+  try {
+    const raw = localStorage.getItem(KEYS.checklist);
+    if (!raw) {
+      localStorage.setItem(KEYS.checklist, JSON.stringify(SEED_CHECKLIST));
+      return SEED_CHECKLIST;
+    }
+    return JSON.parse(raw);
+  } catch {
+    return SEED_CHECKLIST;
+  }
 }
 
 export async function toggleChecklistItem(itemId) {
-  await delay(60);
-  const items = readStore(KEYS.checklist, SEED_CHECKLIST);
+  const items = await getChecklist();
   const updated = items.map((item) =>
     item.id === itemId ? { ...item, checked: !item.checked } : item
   );
-  writeStore(KEYS.checklist, updated);
+  try {
+    localStorage.setItem(KEYS.checklist, JSON.stringify(updated));
+  } catch {}
   return updated;
 }
 
 export async function addChecklistItem(label) {
-  await delay(80);
-  const trimmed = String(label || '').trim();
-  if (!trimmed) throw new Error('Item name is required.');
-  const items = readStore(KEYS.checklist, SEED_CHECKLIST);
+  const items = await getChecklist();
   const entry = {
     id: `c-${Date.now()}`,
-    label: trimmed,
-    labelAm: trimmed,
+    label: label.trim(),
+    labelAm: label.trim(),
     checked: false,
     custom: true,
   };
   const updated = [...items, entry];
-  writeStore(KEYS.checklist, updated);
+  try {
+    localStorage.setItem(KEYS.checklist, JSON.stringify(updated));
+  } catch {}
   return updated;
 }
 
 export async function removeChecklistItem(itemId) {
-  await delay(60);
-  const items = readStore(KEYS.checklist, SEED_CHECKLIST);
-  const updated = items.filter((item) => item.id !== itemId);
-  writeStore(KEYS.checklist, updated);
-  return updated;
-}
-
-export async function getPhotos() {
-  await delay();
-  return readStore(KEYS.photos, SEED_PHOTOS);
-}
-
-export async function addPhoto({ url, caption = '' }) {
-  await delay(140);
-  if (!url) {
-    throw new Error('No image data provided.');
-  }
-  const photos = readStore(KEYS.photos, SEED_PHOTOS);
-  const entry = {
-    id: `photo-${Date.now()}`,
-    url,
-    caption: String(caption || '').trim(),
-    createdAt: new Date().toISOString(),
-    custom: true,
-  };
-  const updated = [entry, ...photos];
-  writeStore(KEYS.photos, updated);
-  return entry;
-}
-
-export async function removePhoto(photoId) {
-  await delay(80);
-  const photos = readStore(KEYS.photos, SEED_PHOTOS);
-  const updated = photos.filter((p) => p.id !== photoId);
-  writeStore(KEYS.photos, updated);
+  const items = await getChecklist();
+  const updated = items.filter((i) => i.id !== itemId);
+  try {
+    localStorage.setItem(KEYS.checklist, JSON.stringify(updated));
+  } catch {}
   return updated;
 }
