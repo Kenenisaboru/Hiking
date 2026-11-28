@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { EVENT } from '../config/event';
 import { useI18n } from '../i18n/I18nContext';
+import { useToast } from '../components/ToastContext';
 
 function downloadIcs() {
   const icsContent = [
@@ -40,6 +41,7 @@ function downloadIcs() {
 
 export default function MorePage() {
   const { t, lang, setLang } = useI18n();
+  const { showToast } = useToast();
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -59,6 +61,7 @@ export default function MorePage() {
     try {
       await navigator.clipboard.writeText(window.location.origin);
       setCopied(true);
+      showToast(t('more.copied'));
       setTimeout(() => setCopied(false), 2500);
     } catch {
       // Ignore clipboard errors
