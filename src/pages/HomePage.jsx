@@ -15,6 +15,8 @@ import {
   Users,
   Backpack,
   BarChart3,
+  ThermometerSnowflake,
+  Navigation,
 } from 'lucide-react';
 import { EVENT } from '../config/event';
 import { useI18n } from '../i18n/I18nContext';
@@ -41,7 +43,7 @@ function getTimeLeft(targetIso) {
 
 export default function HomePage() {
   const { t } = useI18n();
-  const { rsvps } = useRsvps();
+  const { rsvps, myRsvp } = useRsvps();
   const [countdown, setCountdown] = useState(() => getTimeLeft(EVENT.targetIsoDate));
 
   useEffect(() => {
@@ -85,11 +87,19 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-deep/80 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 text-amber shrink-0" aria-hidden="true" />
               {t('home.destinationLabel')}: {EVENT.destination}
             </span>
+            {myRsvp && (
+              <Link
+                to="/rsvp"
+                className="inline-flex items-center gap-1 rounded-full border border-amber/50 bg-amber/20 px-2.5 py-1 text-[11px] font-bold text-amber backdrop-blur-sm"
+              >
+                You: {t(`rsvp.statuses.${myRsvp.status}`)}
+              </Link>
+            )}
           </div>
         </div>
 
@@ -163,6 +173,28 @@ export default function HomePage() {
             {EVENT.contact}
           </p>
         </a>
+      </section>
+
+      {/* Meeting Point & Night Weather Tip */}
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="flex items-start gap-3 rounded-2xl border border-cream/15 bg-forest-light/65 p-3.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber">
+            <Navigation className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-amber">Meeting Point</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-cream-muted">{EVENT.meetingPoint}</p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 rounded-2xl border border-cream/15 bg-forest-light/65 p-3.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange/15 text-orange">
+            <ThermometerSnowflake className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-orange">Night Weather Tip</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-cream-muted">{EVENT.weatherTip}</p>
+          </div>
+        </div>
       </section>
 
       {/* Live Countdown */}
