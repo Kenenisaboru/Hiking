@@ -1,12 +1,39 @@
 // Trip documentation & FAQ configuration for the "About" screen.
 
 export const ABOUT_TRIP = {
-  heroTagline: 'Celebrating our hard work, brotherhood & resilience.',
+  heroTagline: 'The last chapter of our journey. Let\'s make it unforgettable.',
+  badge: '4th Year · Information Science · Final Year Trip',
+  stats: [
+    { labelKey: 'home.stats.class', value: '1 Class' },
+    { labelKey: 'home.stats.journey', value: '1 Journey' },
+    { labelKey: 'home.stats.year', value: 'Last Year' },
+    { labelKey: 'home.stats.memories', value: 'Endless' },
+  ],
   story: {
-    heading: 'Why We Are Going',
-    p1: 'After months of grueling lectures, assignments, lab work, and stressful mid-exams, our Information Science class deserves a breath of fresh air. This is our moment to celebrate reaching the final stretch together.',
-    p2: 'Harar is an iconic historical destination with peaceful hills, ancient city walls, rich culture, and crisp starry nights. It is the perfect setting to escape the noise, laugh, bond by the campfire, and create lifelong memories.',
-    audience: 'Exclusively organized for Information Science classmates, friends, and invited guests.',
+    title: 'Our Last Adventure Together',
+    p1: 'Four years ago we came to this class as strangers. We studied late nights together, survived exams and assignments, helped each other, laughed at the hard times, and became more than classmates. We became a family.',
+    p2: 'Now this is our final year. Soon we will walk different roads, but before that, let\'s go to Harar as one class. Let\'s hike, sit around the campfire, sing, play, share stories, and take photos that we will look at for the rest of our lives.',
+    p3: 'Every 4th-year Information Science student is invited. Your presence makes this memory complete. Let\'s celebrate together, because some days only happen once.',
+    closing: 'One Class. One Journey. Endless Memories!',
+    whoIsInvited: 'All 4th-year Information Science students',
+    whoIsInvitedSubtitle: 'Every single classmate belongs here. No one gets left behind on our graduation farewell trip.',
+    whyMatters: [
+      {
+        title: 'Celebrate our 4 years',
+        desc: 'Honoring four years of perseverance, project deadlines, and shared campus victories.',
+        icon: 'GraduationCap',
+      },
+      {
+        title: 'Strengthen our friendship',
+        desc: 'Deepening the brotherhood and bonds that will support us well beyond university.',
+        icon: 'HeartHandshake',
+      },
+      {
+        title: 'Create memories that last forever',
+        desc: 'Campfire laughter, scenic trails, and timeless photos we will cherish for life.',
+        icon: 'Sparkles',
+      },
+    ],
   },
   expectations: [
     {
