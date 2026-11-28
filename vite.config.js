@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { palette } from './src/theme/palette.js';
 
 export default defineConfig({
   plugins: [
@@ -13,8 +14,8 @@ export default defineConfig({
         short_name: 'Harar Hike',
         description:
           'Information Science class Hiking & Campfire Night in Harar — One Class. One Journey. Endless Memories!',
-        theme_color: '#0f2a22',
-        background_color: '#0f2a22',
+        theme_color: palette.night,
+        background_color: palette.night,
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
