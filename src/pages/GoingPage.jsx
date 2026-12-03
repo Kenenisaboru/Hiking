@@ -5,15 +5,15 @@ import { useI18n } from '../i18n/I18nContext';
 import { LoadingState, ErrorState } from '../components/StatusFeedback';
 
 const BADGE_STYLES = {
-  going: 'bg-amber/20 text-amber border-amber/40',
-  maybe: 'bg-cream/10 text-cream-muted border-cream/25',
-  cant: 'bg-orange/20 text-orange border-orange/40',
+  going: 'bg-mint/20 text-mint border-mint/40',
+  maybe: 'bg-amber/20 text-amber border-amber/40',
+  cant: 'bg-coral/20 text-coral border-coral/40',
 };
 
 const AVATAR_STYLES = {
-  going: 'bg-amber/20 text-amber border-amber/50',
-  maybe: 'bg-cream/10 text-cream border-cream/25',
-  cant: 'bg-orange/20 text-orange border-orange/40',
+  going: 'bg-mint/20 text-mint border-mint/50',
+  maybe: 'bg-amber/20 text-amber border-amber/50',
+  cant: 'bg-coral/20 text-coral border-coral/40',
 };
 
 function getInitials(name) {
@@ -53,29 +53,28 @@ export default function GoingPage() {
     <div className="space-y-5 animate-fade-up">
       <header>
         <h1 className="text-2xl font-extrabold text-cream">{t('going.title')}</h1>
-        <p className="mt-1 text-sm text-cream-muted">{t('going.subtitle')}</p>
+        <p className="mt-1 text-sm text-lavender">{t('going.subtitle')}</p>
       </header>
 
       <section className="grid grid-cols-3 gap-2.5">
-        <div className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/75 p-3 text-center">
-          <div className="text-2xl font-extrabold text-amber">{goingList.length}</div>
-          <div className="text-xs text-cream-muted">{t('going.totalGoing')}</div>
+        <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3 text-center backdrop-blur-sm">
+          <div className="text-2xl font-extrabold text-mint">{goingList.length}</div>
+          <div className="text-xs text-lavender">{t('going.totalGoing')}</div>
         </div>
-        <div className="rounded-2xl border border-dashed border-cream/25 bg-forest-light/75 p-3 text-center">
-          <div className="text-2xl font-extrabold text-cream">{maybeCount}</div>
-          <div className="text-xs text-cream-muted">{t('going.totalMaybe')}</div>
+        <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3 text-center backdrop-blur-sm">
+          <div className="text-2xl font-extrabold text-amber">{maybeCount}</div>
+          <div className="text-xs text-lavender">{t('going.totalMaybe')}</div>
         </div>
-        <div className="rounded-2xl border border-dashed border-orange/45 bg-forest-light/75 p-3 text-center">
-          <div className="text-2xl font-extrabold text-orange">{totalHeadcount}</div>
-          <div className="text-xs text-cream-muted">{t('going.totalGuests')}</div>
+        <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3 text-center backdrop-blur-sm">
+          <div className="text-2xl font-extrabold text-coral">{totalHeadcount}</div>
+          <div className="text-xs text-lavender">{t('going.totalGuests')}</div>
         </div>
       </section>
 
-      {/* Search & Filter */}
       <div className="space-y-2.5">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cream-muted/70"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-lavender/70"
             aria-hidden="true"
           />
           <input
@@ -84,7 +83,7 @@ export default function GoingPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search classmates..."
             aria-label="Search classmates"
-            className="w-full rounded-xl border border-cream/20 bg-forest-deep/80 py-2.5 pl-10 pr-4 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+            className="w-full rounded-xl border border-glass bg-night/70 py-2.5 pl-10 pr-4 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
           />
         </div>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
@@ -96,8 +95,8 @@ export default function GoingPage() {
               aria-pressed={filter === key}
               className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition min-h-[36px] ${
                 filter === key
-                  ? 'border-amber bg-amber text-forest-deep'
-                  : 'border-cream/20 bg-forest-light/60 text-cream-muted hover:border-amber/40'
+                  ? 'border-amber bg-amber text-night'
+                  : 'border-glass bg-surface text-lavender hover:border-amber/40'
               }`}
             >
               {key === 'all' ? 'All' : t(`rsvp.statuses.${key}`)}
@@ -107,7 +106,7 @@ export default function GoingPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-cream/15 bg-forest-light/60 p-8 text-center text-sm text-cream-muted">
+        <div className="rounded-2xl border border-glass bg-surface p-8 text-center text-sm text-lavender backdrop-blur-sm">
           <Users className="mx-auto mb-2 h-8 w-8 text-amber/70" aria-hidden="true" />
           {t('going.empty')}
         </div>
@@ -116,7 +115,7 @@ export default function GoingPage() {
           {filtered.map((person) => (
             <li
               key={person.id}
-              className="flex items-start gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/75 p-4"
+              className="flex items-start gap-3.5 rounded-2xl border border-glass bg-surface p-4 backdrop-blur-sm"
             >
               <div
                 aria-hidden="true"
@@ -143,7 +142,7 @@ export default function GoingPage() {
                   </p>
                 )}
                 {person.note && (
-                  <p className="mt-1.5 text-sm text-cream-muted">{person.note}</p>
+                  <p className="mt-1.5 text-sm text-lavender">{person.note}</p>
                 )}
               </div>
             </li>
