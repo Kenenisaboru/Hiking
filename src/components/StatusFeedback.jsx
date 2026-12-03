@@ -10,13 +10,13 @@ export function LoadingState({ message }) {
       aria-label={message || t('common.loading')}
       className="space-y-4 py-2"
     >
-      <div className="h-7 w-44 rounded-xl bg-forest-light/80 animate-pulse" />
-      <div className="h-4 w-64 rounded-lg bg-forest-light/60 animate-pulse" />
+      <div className="h-7 w-44 rounded-xl bg-surface animate-pulse motion-reduce:animate-none" />
+      <div className="h-4 w-64 rounded-lg bg-surface animate-pulse motion-reduce:animate-none" />
       <div className="space-y-3 pt-2">
         {[1, 2, 3].map((n) => (
           <div
             key={n}
-            className="h-20 w-full rounded-2xl border border-cream/10 bg-forest-light/70 animate-pulse"
+            className="h-20 w-full rounded-2xl border border-glass bg-surface animate-pulse motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -29,9 +29,9 @@ export function ErrorState({ message, onRetry }) {
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-dashed border-orange/60 bg-forest-light/80 p-5 text-center"
+      className="rounded-2xl border border-dashed border-coral/60 bg-surface p-5 text-center backdrop-blur-sm"
     >
-      <AlertTriangle className="mx-auto h-7 w-7 text-orange" aria-hidden="true" />
+      <AlertTriangle className="mx-auto h-7 w-7 text-coral" aria-hidden="true" />
       <p className="mt-2 text-sm text-cream">{message || t('common.error')}</p>
       {onRetry && (
         <button
