@@ -3,13 +3,10 @@ import {
   ShieldCheck,
   CheckCircle2,
   XCircle,
-  Clock,
   Eye,
   X,
   AlertCircle,
-  Users,
   Search,
-  ExternalLink,
 } from 'lucide-react';
 import { PAYMENT_CONFIG } from '../config/payment';
 import { usePayments } from '../hooks/usePayments';
@@ -20,7 +17,7 @@ export default function AdminPage() {
   const { showToast } = useToast();
   const { payments, summary, loading, error, reload, changeStatus } = usePayments();
 
-  const [filter, setFilter] = useState('all'); // 'all' | 'pending' | 'approved' | 'rejected'
+  const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [selectedScreenshot, setSelectedScreenshot] = useState(null);
   const [reviewModalPayment, setReviewModalPayment] = useState(null);
@@ -46,7 +43,12 @@ export default function AdminPage() {
   const openReviewModal = (payment, action) => {
     setReviewModalPayment(payment);
     setReviewAction(action);
-    setOrganizerNote(payment.organizerNote || (action === 'approved' ? 'Verified on bank/Telebirr statement.' : 'Reference code could not be verified.'));
+    setOrganizerNote(
+      payment.organizerNote ||
+        (action === 'approved'
+          ? 'Verified on bank/Telebirr statement.'
+          : 'Reference code could not be verified.')
+    );
   };
 
   const handleConfirmStatus = async () => {
@@ -66,40 +68,40 @@ export default function AdminPage() {
       <header className="space-y-1">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-amber/50 bg-amber/10 px-3 py-0.5 text-xs font-bold text-amber">
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          <span>Organizer Portal (UI Phase 1)</span>
+          <span>Organizer Portal</span>
         </div>
         <h1 className="text-2xl font-extrabold text-cream sm:text-3xl">Payment Approvals</h1>
-        <p className="text-sm text-cream-muted">Verify transactions and track collection revenue</p>
+        <p className="text-sm text-lavender">Verify transactions and track collection revenue</p>
       </header>
 
       {/* Financial Summary KPI Cards */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-dashed border-mint/50 bg-forest-light/75 p-3.5">
+        <div className="rounded-2xl border border-dashed border-mint/50 bg-surface p-3.5 backdrop-blur-sm">
           <p className="text-[11px] font-bold uppercase tracking-wider text-mint">Total Collected</p>
           <p className="mt-1 text-2xl font-extrabold text-cream">
             {summary?.totalCollected || 0}
-            <span className="text-xs font-normal text-cream-muted ml-1">ETB</span>
+            <span className="text-xs font-normal text-lavender ml-1">ETB</span>
           </p>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-amber/50 bg-forest-light/75 p-3.5">
+        <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3.5 backdrop-blur-sm">
           <p className="text-[11px] font-bold uppercase tracking-wider text-amber">Target Expected</p>
           <p className="mt-1 text-2xl font-extrabold text-amber">
             {summary?.totalExpectedAmount || 0}
-            <span className="text-xs font-normal text-cream-muted ml-1">ETB</span>
+            <span className="text-xs font-normal text-lavender ml-1">ETB</span>
           </p>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-amber/40 bg-forest-light/75 p-3.5">
+        <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3.5 backdrop-blur-sm">
           <p className="text-[11px] font-bold uppercase tracking-wider text-amber">Pending Review</p>
           <p className="mt-1 text-2xl font-extrabold text-amber">
             {summary?.pendingCount || 0}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-orange/40 bg-forest-light/75 p-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-orange">Unpaid Going</p>
-          <p className="mt-1 text-2xl font-extrabold text-orange">
+        <div className="rounded-2xl border border-dashed border-coral/45 bg-surface p-3.5 backdrop-blur-sm">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-coral">Unpaid Going</p>
+          <p className="mt-1 text-2xl font-extrabold text-coral">
             {summary?.unpaidClassmates?.length || 0}
           </p>
         </div>
@@ -108,13 +110,13 @@ export default function AdminPage() {
       {/* Filter and Search Bar */}
       <section className="space-y-2.5">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cream-muted/70" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-lavender/70" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search student, phone, or reference..."
-            className="w-full rounded-xl border border-cream/20 bg-forest-deep/80 py-2.5 pl-10 pr-4 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+            className="w-full rounded-xl border border-glass bg-night/70 py-2.5 pl-10 pr-4 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
           />
         </div>
 
@@ -131,8 +133,8 @@ export default function AdminPage() {
               onClick={() => setFilter(f.id)}
               className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition min-h-[36px] ${
                 filter === f.id
-                  ? 'border-amber bg-amber text-forest-deep'
-                  : 'border-cream/20 bg-forest-light/60 text-cream-muted hover:border-amber/40'
+                  ? 'border-amber bg-amber text-night'
+                  : 'border-glass bg-surface text-lavender hover:border-amber/40 hover:text-cream'
               }`}
             >
               {f.label}
@@ -144,19 +146,18 @@ export default function AdminPage() {
       {/* Submissions List */}
       <section className="space-y-3">
         {filteredPayments.length === 0 ? (
-          <div className="rounded-2xl border border-cream/15 bg-forest-light/60 p-8 text-center text-xs text-cream-muted">
+          <div className="rounded-2xl border border-glass bg-surface p-8 text-center text-xs text-lavender backdrop-blur-sm">
             No payments matching the selected criteria.
           </div>
         ) : (
           filteredPayments.map((p) => {
             const isApproved = p.status === 'approved';
-            const isPending = p.status === 'pending';
             const isRejected = p.status === 'rejected';
 
             return (
               <div
                 key={p.id}
-                className="rounded-3xl border border-cream/15 bg-forest-light/75 p-4 shadow-md space-y-3"
+                className="rounded-3xl border border-glass bg-surface p-4 shadow-md backdrop-blur-sm space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -182,31 +183,30 @@ export default function AdminPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs font-mono bg-forest-deep/70 p-3 rounded-2xl border border-cream/10">
+                <div className="grid grid-cols-2 gap-2 text-xs font-mono bg-night/65 p-3 rounded-2xl border border-glass">
                   <div>
-                    <span className="text-cream-muted block text-[10px] uppercase">Amount</span>
+                    <span className="text-lavender block text-[10px] uppercase">Amount</span>
                     <span className="text-sm font-extrabold text-amber">
                       {p.amount} {PAYMENT_CONFIG.currency}
                     </span>
                   </div>
                   <div>
-                    <span className="text-cream-muted block text-[10px] uppercase">Method</span>
+                    <span className="text-lavender block text-[10px] uppercase">Method</span>
                     <span className="font-semibold text-cream">{p.method}</span>
                   </div>
-                  <div className="col-span-2 pt-1 border-t border-cream/10">
-                    <span className="text-cream-muted block text-[10px] uppercase">Reference</span>
+                  <div className="col-span-2 pt-1 border-t border-glass">
+                    <span className="text-lavender block text-[10px] uppercase">Reference</span>
                     <span className="text-xs font-bold text-cream select-all">{p.reference}</span>
                   </div>
                 </div>
 
                 {p.organizerNote && (
-                  <p className="text-xs text-cream-muted italic bg-night/20 p-2.5 rounded-xl border border-cream/10">
+                  <p className="text-xs text-lavender italic bg-night/35 p-2.5 rounded-xl border border-glass">
                     Note: {p.organizerNote}
                   </p>
                 )}
 
-                {/* Actions: View screenshot & Approve / Reject */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-cream/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-glass">
                   {p.screenshotUrl ? (
                     <button
                       type="button"
@@ -217,7 +217,7 @@ export default function AdminPage() {
                       <span>View Screenshot</span>
                     </button>
                   ) : (
-                    <span className="text-[11px] text-cream-muted/70 italic">No screenshot attached</span>
+                    <span className="text-[11px] text-lavender/70 italic">No screenshot attached</span>
                   )}
 
                   <div className="flex gap-2 ml-auto">
@@ -235,7 +235,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         onClick={() => openReviewModal(p, 'rejected')}
-                        className="inline-flex items-center gap-1 rounded-full border border-orange/60 bg-orange/15 px-3 py-1.5 text-xs font-bold text-orange hover:bg-orange/25 active:scale-95"
+                        className="inline-flex items-center gap-1 rounded-full border border-coral/60 bg-coral/15 px-3 py-1.5 text-xs font-bold text-coral hover:bg-coral/25 active:scale-95"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         <span>Reject</span>
@@ -252,7 +252,7 @@ export default function AdminPage() {
       {/* Unpaid Going Classmates Section */}
       <section className="space-y-3 pt-2">
         <div className="flex items-center gap-2">
-          <AlertCircle className="h-5 w-5 text-orange" />
+          <AlertCircle className="h-5 w-5 text-coral" />
           <h2 className="text-base font-bold text-cream">Going RSVP (Payment Not Yet Confirmed)</h2>
         </div>
 
@@ -261,11 +261,11 @@ export default function AdminPage() {
             All going classmates have verified payments!
           </div>
         ) : (
-          <div className="rounded-2xl border border-cream/15 bg-forest-light/65 p-4 space-y-2.5">
+          <div className="rounded-2xl border border-glass bg-surface p-4 backdrop-blur-sm space-y-2.5">
             {summary?.unpaidClassmates?.map((u) => (
-              <div key={u.id} className="flex items-center justify-between text-xs py-1 border-b border-cream/10 last:border-0">
+              <div key={u.id} className="flex items-center justify-between text-xs py-1 border-b border-glass last:border-0">
                 <span className="font-bold text-cream">{u.name}</span>
-                <span className="text-orange font-semibold">
+                <span className="text-coral font-semibold">
                   Due: {(1 + (u.guests || 0)) * PAYMENT_CONFIG.feePerStudent} ETB
                 </span>
               </div>
@@ -284,9 +284,9 @@ export default function AdminPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-cream/20 bg-forest-deep shadow-2xl"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-glass bg-night shadow-2xl"
           >
-            <div className="flex items-center justify-between p-3 border-b border-cream/10">
+            <div className="flex items-center justify-between p-3 border-b border-glass">
               <span className="text-xs font-bold text-amber">Payment Transfer Proof</span>
               <button
                 type="button"
@@ -305,18 +305,18 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* Review Modal (Add Note on Approve/Reject) */}
+      {/* Review Modal */}
       {reviewModalPayment && (
         <div
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-night/80 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-md rounded-3xl border border-cream/20 bg-forest-light p-5 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl border border-glass bg-night p-5 space-y-4 shadow-2xl">
             <h3 className="text-base font-extrabold text-cream">
               Mark Payment as {reviewAction.toUpperCase()}
             </h3>
-            <p className="text-xs text-cream-muted">
+            <p className="text-xs text-lavender">
               Student: <span className="text-cream font-bold">{reviewModalPayment.fullName}</span> ({reviewModalPayment.amount} ETB)
             </p>
 
@@ -329,7 +329,7 @@ export default function AdminPage() {
                 rows={3}
                 value={organizerNote}
                 onChange={(e) => setOrganizerNote(e.target.value)}
-                className="w-full rounded-xl border border-cream/20 bg-forest-deep px-3 py-2 text-xs text-cream focus:border-amber focus:outline-none"
+                className="w-full rounded-xl border border-glass bg-surface px-3 py-2 text-xs text-cream focus:border-amber focus:outline-none"
               />
             </div>
 
@@ -337,7 +337,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => setReviewModalPayment(null)}
-                className="flex-1 rounded-full border border-cream/20 py-2.5 text-xs font-bold text-cream hover:bg-forest-deep"
+                className="flex-1 rounded-full border border-glass py-2.5 text-xs font-bold text-cream hover:bg-surface"
               >
                 Cancel
               </button>
