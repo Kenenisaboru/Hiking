@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -7,7 +7,6 @@ import {
   Users,
   Search,
   CreditCard,
-  Sparkles,
 } from 'lucide-react';
 import { useRsvps } from '../hooks/useRsvps';
 import { useI18n } from '../i18n/I18nContext';
@@ -17,14 +16,14 @@ import { LoadingState, ErrorState } from '../components/StatusFeedback';
 const STATUS_OPTIONS = ['going', 'maybe', 'cant'];
 
 const BADGE_STYLES = {
-  going: 'bg-amber/20 text-amber border-amber/40',
-  maybe: 'bg-cream/10 text-cream-muted border-cream/25',
+  going: 'bg-mint/20 text-mint border-mint/40',
+  maybe: 'bg-amber/20 text-amber border-amber/40',
   cant: 'bg-coral/20 text-coral border-coral/40',
 };
 
 const AVATAR_STYLES = {
-  going: 'bg-amber/20 text-amber border-amber/50',
-  maybe: 'bg-cream/10 text-cream border-cream/25',
+  going: 'bg-mint/20 text-mint border-mint/50',
+  maybe: 'bg-amber/20 text-amber border-amber/50',
   cant: 'bg-coral/20 text-coral border-coral/40',
 };
 
@@ -48,8 +47,8 @@ export default function RsvpPage() {
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState('');
   const [saved, setSaved] = useState(false);
+  const nameInputRef = useRef(null);
 
-  // Filter & Search for the "Who's Going" section below
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
 
@@ -68,13 +67,15 @@ export default function RsvpPage() {
     setSaved(false);
     if (!name.trim()) {
       setFormError(t('rsvp.nameRequired'));
+      nameInputRef.current?.focus();
       return;
     }
     try {
       await submitRsvp({ name, status, guests, note });
       setSaved(true);
       showToast(t('rsvp.success'));
-    } catch {
+    } catch (err) {
+      setFormError(err.message || t('common.error'));
       showToast(t('common.error'), 'error');
     }
   };
@@ -96,25 +97,31 @@ export default function RsvpPage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      {/* Header */}
+      {/* Header (Coral / Amber accent) */}
       <header className="space-y-1">
         <h1 className="text-2xl font-extrabold text-cream sm:text-3xl">{t('rsvp.title')}</h1>
-        <p className="text-sm text-cream-muted">{t('rsvp.subtitle')}</p>
+        <p className="text-sm text-lavender">{t('rsvp.subtitle')}</p>
       </header>
 
       {/* Success Notification */}
       {saved && (
         <div
           role="status"
+          aria-live="polite"
           className="flex items-center justify-between gap-3 rounded-2xl border border-mint/50 bg-mint/15 p-4 text-sm font-semibold text-mint shadow-lg"
         >
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span>{t('rsvp.success')}</span>
+            <span>
+              <span className="block">{t('rsvp.success')}</span>
+              <span className="mt-0.5 block text-xs font-medium text-cream">
+                Next step: complete your contribution.
+              </span>
+            </span>
           </div>
           <Link
             to="/pay"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cta-gradient px-3.5 py-1.5 text-xs font-extrabold text-forest-deep shadow"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cta-gradient px-3.5 py-1.5 text-xs font-extrabold text-night shadow"
           >
             <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t('home.payQuickBtn')}</span>
@@ -125,6 +132,8 @@ export default function RsvpPage() {
       {(formError || error) && (
         <div
           role="alert"
+          id="rsvp-form-error"
+          aria-live="assertive"
           className="rounded-2xl border border-coral/60 bg-coral/15 p-3.5 text-sm text-cream"
         >
           {formError || error}
@@ -134,19 +143,25 @@ export default function RsvpPage() {
       {/* RSVP FORM */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-3xl border border-cream/15 bg-forest-light/75 p-5 shadow-xl"
+        aria-label="Event RSVP form"
+        className="space-y-5 rounded-3xl border border-glass bg-surface p-5 shadow-xl backdrop-blur-sm"
       >
         <div>
           <label htmlFor="rsvp-name" className="block text-xs font-bold uppercase tracking-wider text-amber">
             {t('rsvp.nameLabel')}
           </label>
           <input
+            ref={nameInputRef}
             id="rsvp-name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t('rsvp.namePlaceholder')}
-            className="mt-2 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-3 text-base text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+            autoComplete="name"
+            required
+            aria-invalid={Boolean(formError && !name.trim())}
+            aria-describedby={formError ? 'rsvp-form-error' : undefined}
+            className="mt-2 w-full rounded-xl border border-glass bg-night/70 px-4 py-3 text-base text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
           />
         </div>
 
@@ -166,7 +181,7 @@ export default function RsvpPage() {
                   className={`min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold transition active:scale-95 ${
                     active
                       ? 'border-flame bg-flame text-night shadow'
-                      : 'border-cream/20 bg-forest-deep/60 text-cream-muted hover:border-amber/50'
+                      : 'border-glass bg-night/55 text-lavender hover:border-amber/50 hover:text-cream'
                   }`}
                 >
                   {t(`rsvp.statuses.${opt}`)}
@@ -180,12 +195,12 @@ export default function RsvpPage() {
           <span className="block text-xs font-bold uppercase tracking-wider text-amber">
             {t('rsvp.guestsLabel')}
           </span>
-          <div className="mt-2 inline-flex items-center gap-4 rounded-xl border border-cream/20 bg-forest-deep/85 px-3 py-1.5">
+          <div className="mt-2 inline-flex items-center gap-4 rounded-xl border border-glass bg-night/70 px-3 py-1.5">
             <button
               type="button"
               onClick={() => setGuests((g) => Math.max(0, g - 1))}
               aria-label="Decrease extra guests"
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-cream hover:bg-forest-light"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-cream hover:bg-surface"
             >
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -196,7 +211,7 @@ export default function RsvpPage() {
               type="button"
               onClick={() => setGuests((g) => Math.min(10, g + 1))}
               aria-label="Increase extra guests"
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-cream hover:bg-forest-light"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-cream hover:bg-surface"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -213,14 +228,14 @@ export default function RsvpPage() {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={t('rsvp.notePlaceholder')}
-            className="mt-2 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-3 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+            className="mt-2 w-full rounded-xl border border-glass bg-night/70 px-4 py-3 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="min-h-[52px] w-full rounded-full bg-cta-gradient px-6 py-3 text-base font-extrabold text-forest-deep shadow-lg transition hover:brightness-105 active:scale-95 disabled:opacity-60"
+          className="min-h-[52px] w-full rounded-full bg-cta-gradient px-6 py-3 text-base font-extrabold text-night shadow-lg transition hover:brightness-105 active:scale-95 disabled:opacity-60"
         >
           {submitting
             ? t('rsvp.submitting')
@@ -235,9 +250,9 @@ export default function RsvpPage() {
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-xl font-extrabold text-cream">{t('going.title')}</h2>
-            <p className="text-xs text-cream-muted">{t('going.subtitle')}</p>
+            <p className="text-xs text-lavender">{t('going.subtitle')}</p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber/20 px-3 py-1 text-xs font-bold text-amber">
+          <span className="inline-flex items-center gap-1 rounded-full bg-coral/20 px-3 py-1 text-xs font-bold text-coral">
             <Users className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{totalHeadcount} total</span>
           </span>
@@ -245,17 +260,17 @@ export default function RsvpPage() {
 
         {/* Headcount Stat Cards */}
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="rounded-2xl border border-dashed border-amber/45 bg-forest-light/75 p-3 text-center">
-            <div className="text-2xl font-extrabold text-amber">{goingList.length}</div>
-            <div className="text-xs text-cream-muted">{t('going.totalGoing')}</div>
+          <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3 text-center backdrop-blur-sm">
+            <div className="text-2xl font-extrabold text-mint">{goingList.length}</div>
+            <div className="text-xs text-lavender">{t('going.totalGoing')}</div>
           </div>
-          <div className="rounded-2xl border border-dashed border-cream/25 bg-forest-light/75 p-3 text-center">
-            <div className="text-2xl font-extrabold text-cream">{maybeCount}</div>
-            <div className="text-xs text-cream-muted">{t('going.totalMaybe')}</div>
+          <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3 text-center backdrop-blur-sm">
+            <div className="text-2xl font-extrabold text-amber">{maybeCount}</div>
+            <div className="text-xs text-lavender">{t('going.totalMaybe')}</div>
           </div>
-          <div className="rounded-2xl border border-dashed border-orange/45 bg-forest-light/75 p-3 text-center">
-            <div className="text-2xl font-extrabold text-orange">{totalHeadcount}</div>
-            <div className="text-xs text-cream-muted">{t('going.totalGuests')}</div>
+          <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-3 text-center backdrop-blur-sm">
+            <div className="text-2xl font-extrabold text-coral">{totalHeadcount}</div>
+            <div className="text-xs text-lavender">{t('going.totalGuests')}</div>
           </div>
         </div>
 
@@ -263,7 +278,7 @@ export default function RsvpPage() {
         <div className="space-y-2.5">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cream-muted/70"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-lavender/70"
               aria-hidden="true"
             />
             <input
@@ -272,7 +287,7 @@ export default function RsvpPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search classmates..."
               aria-label="Search classmates"
-              className="w-full rounded-xl border border-cream/20 bg-forest-deep/80 py-2.5 pl-10 pr-4 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+              className="w-full rounded-xl border border-glass bg-night/70 py-2.5 pl-10 pr-4 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
             />
           </div>
           <div className="flex gap-2 overflow-x-auto no-scrollbar">
@@ -284,8 +299,8 @@ export default function RsvpPage() {
                 aria-pressed={filter === key}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition min-h-[36px] ${
                   filter === key
-                    ? 'border-amber bg-amber text-forest-deep'
-                    : 'border-cream/20 bg-forest-light/60 text-cream-muted hover:border-amber/40'
+                    ? 'border-coral bg-coral text-night'
+                    : 'border-glass bg-surface text-lavender hover:border-amber/40 hover:text-cream'
                 }`}
               >
                 {key === 'all' ? 'All' : t(`rsvp.statuses.${key}`)}
@@ -300,7 +315,7 @@ export default function RsvpPage() {
         ) : error ? (
           <ErrorState message={error} onRetry={reload} />
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-cream/15 bg-forest-light/60 p-8 text-center text-sm text-cream-muted">
+          <div className="rounded-2xl border border-glass bg-surface p-8 text-center text-sm text-lavender backdrop-blur-sm">
             <Users className="mx-auto mb-2 h-8 w-8 text-amber/70" aria-hidden="true" />
             {t('going.empty')}
           </div>
@@ -309,7 +324,7 @@ export default function RsvpPage() {
             {filtered.map((person) => (
               <li
                 key={person.id}
-                className="flex items-start gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/75 p-4"
+                className="flex items-start gap-3.5 rounded-2xl border border-glass bg-surface p-4 backdrop-blur-sm"
               >
                 <div
                   aria-hidden="true"
@@ -336,7 +351,7 @@ export default function RsvpPage() {
                     </p>
                   )}
                   {person.note && (
-                    <p className="mt-1.5 text-sm text-cream-muted">{person.note}</p>
+                    <p className="mt-1.5 text-sm text-lavender">{person.note}</p>
                   )}
                 </div>
               </li>
