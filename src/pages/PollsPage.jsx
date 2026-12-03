@@ -21,7 +21,7 @@ export default function PollsPage() {
     <div className="space-y-5 animate-fade-up">
       <header>
         <h1 className="text-2xl font-extrabold text-cream">{t('polls.title')}</h1>
-        <p className="mt-1 text-sm text-cream-muted">{t('polls.subtitle')}</p>
+        <p className="mt-1 text-sm text-lavender">{t('polls.subtitle')}</p>
       </header>
 
       <div className="space-y-4">
@@ -33,7 +33,7 @@ export default function PollsPage() {
           return (
             <section
               key={poll.id}
-              className="rounded-3xl border border-cream/15 bg-forest-light/75 p-4 space-y-3 shadow-lg"
+              className="rounded-3xl border border-glass bg-surface p-4 space-y-3 shadow-lg backdrop-blur-sm"
             >
               <h2 className="text-base font-bold text-cream">{question}</h2>
               <div className="space-y-2.5">
@@ -49,12 +49,12 @@ export default function PollsPage() {
                       aria-pressed={isSelected}
                       className={`relative w-full overflow-hidden rounded-2xl border p-3.5 text-left transition min-h-[52px] active:scale-[0.99] ${
                         isSelected
-                          ? 'border-amber bg-forest-deep/85'
-                          : 'border-cream/15 bg-forest-deep/50 hover:border-amber/40'
+                          ? 'border-amber bg-night/80'
+                          : 'border-glass bg-night/50 hover:border-amber/40'
                       }`}
                     >
                       <div
-                        className="absolute inset-y-0 left-0 bg-results-gradient transition-all duration-300"
+                        className="absolute inset-y-0 left-0 bg-results-gradient opacity-45 transition-all duration-300"
                         style={{ width: `${pct}%` }}
                       />
                       <div className="relative z-10 flex items-center justify-between gap-2">
