@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react';
 import {
-  CreditCard,
   Copy,
   Check,
   UploadCloud,
@@ -8,8 +7,6 @@ import {
   Clock,
   XCircle,
   FileText,
-  AlertCircle,
-  HelpCircle,
 } from 'lucide-react';
 import { PAYMENT_CONFIG } from '../config/payment';
 import { usePayments } from '../hooks/usePayments';
@@ -17,7 +14,6 @@ import { useI18n } from '../i18n/I18nContext';
 import { useToast } from '../components/ToastContext';
 import { LoadingState } from '../components/StatusFeedback';
 
-// Client-side image compressor: resize and compress screenshot to < 500 KB base64
 function compressScreenshot(file, maxWidth = 1080, quality = 0.75) {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) {
@@ -34,7 +30,6 @@ function compressScreenshot(file, maxWidth = 1080, quality = 0.75) {
         canvas.height = Math.round(img.height * scale);
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        // Use JPEG for consistent high compression ratio under 500KB
         const dataUrl = canvas.toDataURL('image/jpeg', quality);
         resolve(dataUrl);
       };
@@ -132,12 +127,12 @@ export default function PayPage() {
 
   return (
     <div className="space-y-5 animate-fade-up">
-      {/* Header & Fee Notice */}
+      {/* Header & Fee Notice (Teal / Amber accent) */}
       <header className="space-y-2">
         <h1 className="text-2xl font-extrabold text-cream sm:text-3xl">{t('pay.title')}</h1>
-        <p className="text-sm text-cream-muted">{t('pay.subtitle')}</p>
+        <p className="text-sm text-lavender">{t('pay.subtitle')}</p>
 
-        <div className="rounded-2xl border border-dashed border-amber/60 bg-forest-light/80 p-4">
+        <div className="rounded-2xl border border-dashed border-amber/40 bg-surface p-4 backdrop-blur-sm">
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-mint">Contribution Share</p>
@@ -146,14 +141,38 @@ export default function PayPage() {
               </p>
             </div>
             <div className="text-right">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-orange">Deadline</p>
-              <p className="text-xs font-bold text-cream-muted">{PAYMENT_CONFIG.deadlineDate}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-coral">Deadline</p>
+              <p className="text-xs font-bold text-lavender">{PAYMENT_CONFIG.deadlineDate}</p>
             </div>
           </div>
-          <p className="mt-2 text-xs text-cream-muted leading-relaxed">
+          <p className="mt-2 text-xs text-lavender leading-relaxed">
             {PAYMENT_CONFIG.deadlineNotice}
           </p>
         </div>
+
+        <ol
+          aria-label="Payment steps"
+          className="grid grid-cols-3 gap-2 rounded-2xl border border-glass bg-surface p-3 backdrop-blur-sm"
+        >
+          {[
+            { number: '01', label: 'Send contribution' },
+            { number: '02', label: 'Add reference' },
+            { number: '03', label: 'Await review' },
+          ].map((step, index) => (
+            <li key={step.number} className="flex items-start gap-2">
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                  index === 0 ? 'bg-mint/20 text-mint' : 'bg-lavender/15 text-lavender'
+                }`}
+              >
+                {step.number}
+              </span>
+              <span className="pt-1 text-[10px] font-semibold leading-tight text-cream">
+                {step.label}
+              </span>
+            </li>
+          ))}
+        </ol>
       </header>
 
       {/* Official Payment Accounts */}
@@ -167,21 +186,21 @@ export default function PayPage() {
             return (
               <div
                 key={acc.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-cream/15 bg-forest-light/75 p-4 shadow-sm"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-glass bg-surface p-4 shadow-sm backdrop-blur-sm"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-cream">{acc.name}</span>
                     {acc.badge && (
-                      <span className="rounded-full bg-amber/20 px-2 py-0.5 text-[10px] font-bold text-amber">
+                      <span className="rounded-full bg-mint/20 px-2 py-0.5 text-[10px] font-bold text-mint">
                         {acc.badge}
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-amber-soft select-all">
+                  <p className="mt-0.5 font-mono text-sm font-bold text-amber select-all">
                     {acc.accountNumber}
                   </p>
-                  <p className="text-xs text-cream-muted truncate">{acc.accountHolder}</p>
+                  <p className="text-xs text-lavender truncate">{acc.accountHolder}</p>
                 </div>
 
                 <button
@@ -191,7 +210,7 @@ export default function PayPage() {
                   className={`inline-flex shrink-0 min-h-[42px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition active:scale-95 ${
                     isCopied
                       ? 'bg-mint/20 text-mint border border-mint/40'
-                      : 'border border-amber/40 bg-forest-deep text-amber hover:bg-amber hover:text-forest-deep'
+                      : 'border border-amber/40 bg-night/70 text-amber hover:bg-amber hover:text-night'
                   }`}
                 >
                   {isCopied ? (
@@ -221,6 +240,7 @@ export default function PayPage() {
         {submittedSuccess && (
           <div
             role="status"
+            aria-live="polite"
             className="flex items-center gap-2.5 rounded-2xl border border-mint/50 bg-mint/15 p-4 text-sm font-semibold text-mint"
           >
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -231,7 +251,9 @@ export default function PayPage() {
         {formError && (
           <div
             role="alert"
-            className="rounded-2xl border border-orange/60 bg-orange/15 p-3.5 text-sm text-cream"
+            id="pay-form-error"
+            aria-live="assertive"
+            className="rounded-2xl border border-coral/60 bg-coral/15 p-3.5 text-sm text-cream"
           >
             {formError}
           </div>
@@ -239,7 +261,8 @@ export default function PayPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-3xl border border-cream/15 bg-forest-light/75 p-5 shadow-xl"
+          aria-label="Payment verification form"
+          className="space-y-4 rounded-3xl border border-glass bg-surface p-5 shadow-xl backdrop-blur-sm"
         >
           <div>
             <label htmlFor="pay-name" className="block text-xs font-bold uppercase tracking-wider text-amber">
@@ -251,7 +274,10 @@ export default function PayPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g., Abebe Kebede"
-              className="mt-1.5 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-2.5 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+              autoComplete="name"
+              required
+              aria-describedby={formError ? 'pay-form-error' : undefined}
+              className="mt-1.5 w-full rounded-xl border border-glass bg-night/70 px-4 py-2.5 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
             />
           </div>
 
@@ -266,7 +292,11 @@ export default function PayPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0911..."
-                className="mt-1.5 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-2.5 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+                autoComplete="tel"
+                inputMode="tel"
+                required
+                aria-describedby={formError ? 'pay-form-error' : undefined}
+                className="mt-1.5 w-full rounded-xl border border-glass bg-night/70 px-4 py-2.5 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
               />
             </div>
 
@@ -279,7 +309,10 @@ export default function PayPage() {
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-2.5 text-sm text-cream focus:border-amber focus:outline-none"
+                min="1"
+                step="1"
+                required
+                className="mt-1.5 w-full rounded-xl border border-glass bg-night/70 px-4 py-2.5 text-sm text-cream focus:border-amber focus:outline-none"
               />
             </div>
           </div>
@@ -293,7 +326,7 @@ export default function PayPage() {
                 id="pay-method"
                 value={method}
                 onChange={(e) => setMethod(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-2.5 text-sm text-cream focus:border-amber focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-glass bg-night/70 px-4 py-2.5 text-sm text-cream focus:border-amber focus:outline-none"
               >
                 {PAYMENT_CONFIG.accounts.map((acc) => (
                   <option key={acc.id} value={acc.name}>
@@ -314,7 +347,10 @@ export default function PayPage() {
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
                 placeholder="e.g., TB98472910"
-                className="mt-1.5 w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-4 py-2.5 text-sm font-mono text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+                autoComplete="off"
+                required
+                aria-describedby={formError ? 'pay-form-error' : undefined}
+                className="mt-1.5 w-full rounded-xl border border-glass bg-night/70 px-4 py-2.5 text-sm font-mono text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
               />
             </div>
           </div>
@@ -337,7 +373,8 @@ export default function PayPage() {
               type="button"
               disabled={compressing}
               onClick={() => fileInputRef.current?.click()}
-              className="mt-2 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-amber/50 bg-forest-deep/70 px-4 py-3 text-xs font-bold text-amber hover:bg-forest-deep active:scale-95 disabled:opacity-50"
+              aria-describedby="payment-proof-help"
+              className="mt-2 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-amber/40 bg-night/60 px-4 py-3 text-xs font-bold text-amber hover:bg-night/80 active:scale-95 disabled:opacity-50"
             >
               <UploadCloud className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>
@@ -348,9 +385,12 @@ export default function PayPage() {
                   : 'Tap to select proof screenshot (< 500 KB)'}
               </span>
             </button>
+            <p id="payment-proof-help" className="mt-1.5 text-xs text-lavender">
+              Add a clear image of your transfer confirmation. This is optional.
+            </p>
 
             {screenshotUrl && (
-              <div               className="mt-3 relative rounded-2xl overflow-hidden border border-cream/20 bg-night/40 p-2">
+              <div className="mt-3 relative rounded-2xl overflow-hidden border border-glass bg-night/50 p-2">
                 <img
                   src={screenshotUrl}
                   alt="Transfer screenshot preview"
@@ -359,7 +399,7 @@ export default function PayPage() {
                 <button
                   type="button"
                   onClick={() => setScreenshotUrl(null)}
-                  className="mt-1 text-[11px] font-bold text-orange hover:underline block text-center w-full"
+                  className="mt-1 text-[11px] font-bold text-coral hover:underline block text-center w-full"
                 >
                   Remove Screenshot
                 </button>
@@ -370,7 +410,8 @@ export default function PayPage() {
           <button
             type="submit"
             disabled={submitting || compressing}
-            className="min-h-[52px] w-full rounded-full bg-cta-gradient px-6 py-3 text-base font-extrabold text-forest-deep shadow-lg transition hover:brightness-105 active:scale-95 disabled:opacity-60"
+            aria-busy={submitting || compressing}
+            className="min-h-[52px] w-full rounded-full bg-cta-gradient px-6 py-3 text-base font-extrabold text-night shadow-lg transition hover:brightness-105 active:scale-95 disabled:opacity-60"
           >
             {submitting ? t('pay.submitting') : t('pay.submit')}
           </button>
@@ -386,7 +427,7 @@ export default function PayPage() {
         {loading ? (
           <LoadingState />
         ) : myPayments.length === 0 ? (
-          <div className="rounded-2xl border border-cream/15 bg-forest-light/60 p-6 text-center text-xs text-cream-muted">
+          <div className="rounded-2xl border border-glass bg-surface p-6 text-center text-xs text-lavender backdrop-blur-sm">
             <FileText className="mx-auto mb-2 h-7 w-7 text-amber/60" aria-hidden="true" />
             {t('pay.noPayments')}
           </div>
@@ -400,18 +441,18 @@ export default function PayPage() {
               return (
                 <div
                   key={p.id}
-                  className={`rounded-2xl border p-4 transition ${
+                  className={`rounded-2xl border p-4 transition backdrop-blur-sm ${
                     isApproved
-                      ? 'border-mint/40 bg-mint/10'
+                      ? 'border-mint/45 bg-mint/10'
                       : isRejected
                       ? 'border-coral/50 bg-coral/10'
-                      : 'border-amber/40 bg-forest-light/75'
+                      : 'border-amber/40 bg-surface'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {isApproved && <CheckCircle2 className="h-5 w-5 text-mint shrink-0" />}
-                      {isPending && <Clock className="h-5 w-5 text-amber shrink-0 animate-pulse" />}
+                      {isPending && <Clock className="h-5 w-5 text-amber shrink-0 animate-pulse motion-reduce:animate-none" />}
                       {isRejected && <XCircle className="h-5 w-5 text-coral shrink-0" />}
                       <span className="font-bold text-cream">
                         {p.amount} {PAYMENT_CONFIG.currency}
@@ -431,13 +472,13 @@ export default function PayPage() {
                     </span>
                   </div>
 
-                  <div className="mt-2 text-xs text-cream-muted space-y-0.5 font-mono">
+                  <div className="mt-2 text-xs text-lavender space-y-0.5 font-mono">
                     <p>Method: {p.method}</p>
                     <p>Ref: {p.reference}</p>
                   </div>
 
                   {p.organizerNote && (
-                    <div className="mt-2.5 rounded-xl border border-cream/15 bg-forest-deep/60 p-2.5 text-xs text-cream/90">
+                    <div className="mt-2.5 rounded-xl border border-glass bg-night/55 p-2.5 text-xs text-cream">
                       <span className="font-bold text-amber">Organizer Note: </span>
                       {p.organizerNote}
                     </div>
