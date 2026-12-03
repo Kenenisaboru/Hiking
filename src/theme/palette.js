@@ -14,6 +14,6 @@ export const palette = {
   flameGlow: 'rgba(255, 122, 26, 0.2)',
   amberStarGlow: 'rgba(255, 182, 39, 0.55)',
   lavenderStarGlow: 'rgba(201, 184, 255, 0.55)',
-  flameTabGlow: 'rgba(255, 122, 26, 0.18)',
-  amberTabBorder: 'rgba(255, 182, 39, 0.3)',
+  flameTabGlow: 'rgba(255, 122, 26, 0.24)',
+  flameTabBorder: 'rgba(255, 122, 26, 0.4)',
 };
