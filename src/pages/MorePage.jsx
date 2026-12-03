@@ -19,7 +19,6 @@ import {
   Trash2,
   ImagePlus,
   X,
-  Camera,
   ChevronDown,
 } from 'lucide-react';
 import { EVENT } from '../config/event';
@@ -81,17 +80,12 @@ export default function MorePage() {
   const { t, lang, setLang } = useI18n();
   const { showToast } = useToast();
 
-  // Sub-accordions for nested tools
-  const [activeTab, setActiveTab] = useState(null); // 'schedule' | 'packing' | 'polls' | 'gallery' | null
-
-  // Checklist hook
+  const [activeTab, setActiveTab] = useState(null);
   const { items, toggleItem, addItem, deleteItem } = useChecklist();
   const [newItem, setNewItem] = useState('');
 
-  // Polls hook
   const { polls, userVotes, castVote } = usePolls();
 
-  // Gallery hook
   const { photos, uploadPhoto, deletePhoto, uploading } = usePhotos();
   const galleryInputRef = useRef(null);
   const [photoCaption, setPhotoCaption] = useState('');
@@ -156,20 +150,20 @@ export default function MorePage() {
 
   return (
     <div className="space-y-5 animate-fade-up">
-      {/* Header */}
+      {/* Header (Lavender / Teal accent) */}
       <header className="space-y-1">
         <h1 className="text-2xl font-extrabold text-lavender sm:text-3xl">{t('more.title')}</h1>
-        <p className="text-sm text-cream-muted">{t('more.subtitle')}</p>
+        <p className="text-sm text-cream/85">{t('more.subtitle')}</p>
       </header>
 
       {/* EMBEDDED TRIP TOOLS ACCORDION */}
       <section className="space-y-3">
         {/* 1. Schedule Timeline */}
-        <div className="rounded-3xl border border-cream/15 bg-forest-light/75 overflow-hidden">
+        <div className="rounded-3xl border border-glass bg-surface overflow-hidden backdrop-blur-sm">
           <button
             type="button"
             onClick={() => toggleSection('schedule')}
-            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-forest-light"
+            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-surface"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lavender/15 text-lavender">
@@ -177,7 +171,7 @@ export default function MorePage() {
               </span>
               <div>
                 <p className="font-bold text-cream">{t('schedule.title')}</p>
-                <p className="text-xs text-cream-muted">{t('schedule.subtitle')}</p>
+                <p className="text-xs text-lavender">{t('schedule.subtitle')}</p>
               </div>
             </div>
             <ChevronDown
@@ -187,17 +181,17 @@ export default function MorePage() {
             />
           </button>
           {activeTab === 'schedule' && (
-            <div className="border-t border-cream/10 p-4 space-y-3">
+            <div className="border-t border-glass p-4 space-y-3">
               <ol className="relative space-y-4 border-l-2 border-amber/35 pl-6 ml-3">
                 {EVENT.schedule.map((item) => (
                   <li key={item.id} className="relative">
-                    <span className="absolute -left-[35px] top-1 flex h-8 w-8 items-center justify-center rounded-full border border-amber bg-forest text-amber text-xs font-bold">
+                    <span className="absolute -left-[35px] top-1 flex h-8 w-8 items-center justify-center rounded-full border border-amber bg-night text-amber text-xs font-bold">
                       •
                     </span>
-                    <div className="rounded-2xl border border-cream/15 bg-forest-deep/80 p-3.5">
+                    <div className="rounded-2xl border border-glass bg-night/70 p-3.5">
                       <span className="font-serif text-xs italic text-amber">{item.time}</span>
                       <h3 className="text-sm font-bold text-cream">{t(item.titleKey)}</h3>
-                      <p className="mt-0.5 text-xs text-cream-muted">{t(item.descKey)}</p>
+                      <p className="mt-0.5 text-xs text-lavender">{t(item.descKey)}</p>
                     </div>
                   </li>
                 ))}
@@ -207,11 +201,11 @@ export default function MorePage() {
         </div>
 
         {/* 2. Packing Checklist */}
-        <div className="rounded-3xl border border-cream/15 bg-forest-light/75 overflow-hidden">
+        <div className="rounded-3xl border border-glass bg-surface overflow-hidden backdrop-blur-sm">
           <button
             type="button"
             onClick={() => toggleSection('packing')}
-            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-forest-light"
+            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-surface"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber/15 text-amber">
@@ -219,7 +213,7 @@ export default function MorePage() {
               </span>
               <div>
                 <p className="font-bold text-cream">{t('packing.title')}</p>
-                <p className="text-xs text-cream-muted">
+                <p className="text-xs text-lavender">
                   {items.filter((i) => i.checked).length} of {items.length} items packed
                 </p>
               </div>
@@ -231,18 +225,18 @@ export default function MorePage() {
             />
           </button>
           {activeTab === 'packing' && (
-            <div className="border-t border-cream/10 p-4 space-y-3">
+            <div className="border-t border-glass p-4 space-y-3">
               <form onSubmit={handleAddChecklist} className="flex gap-2">
                 <input
                   type="text"
                   value={newItem}
                   onChange={(e) => setNewItem(e.target.value)}
                   placeholder="Add item..."
-                  className="flex-1 rounded-xl border border-cream/20 bg-forest-deep/85 px-3 py-2 text-xs text-cream focus:border-amber focus:outline-none"
+                  className="flex-1 rounded-xl border border-glass bg-night/70 px-3 py-2 text-xs text-cream focus:border-amber focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="rounded-xl bg-amber px-3 py-2 text-forest-deep font-bold"
+                  className="rounded-xl bg-amber px-3 py-2 text-night font-bold"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -257,13 +251,13 @@ export default function MorePage() {
                         onClick={() => toggleItem(item.id)}
                         className={`flex flex-1 items-center gap-2.5 rounded-xl border p-2.5 text-xs text-left ${
                           item.checked
-                            ? 'border-amber/30 bg-amber/10 text-cream-muted line-through'
-                            : 'border-cream/15 bg-forest-deep/60 text-cream'
+                            ? 'border-mint/35 bg-mint/10 text-lavender line-through'
+                            : 'border-glass bg-night/60 text-cream'
                         }`}
                       >
                         <span
                           className={`flex h-4 w-4 items-center justify-center rounded border ${
-                            item.checked ? 'border-amber bg-amber text-forest-deep' : 'border-cream/30'
+                            item.checked ? 'border-mint bg-mint text-night' : 'border-lavender/40'
                           }`}
                         >
                           {item.checked && <Check className="h-3 w-3 stroke-[3]" />}
@@ -274,7 +268,7 @@ export default function MorePage() {
                         <button
                           type="button"
                           onClick={() => deleteItem(item.id)}
-                          className="rounded-xl p-2 text-cream-muted hover:text-orange"
+                          className="rounded-xl p-2 text-lavender hover:text-coral"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -288,11 +282,11 @@ export default function MorePage() {
         </div>
 
         {/* 3. Class Polls */}
-        <div className="rounded-3xl border border-cream/15 bg-forest-light/75 overflow-hidden">
+        <div className="rounded-3xl border border-glass bg-surface overflow-hidden backdrop-blur-sm">
           <button
             type="button"
             onClick={() => toggleSection('polls')}
-            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-forest-light"
+            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-surface"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint/15 text-mint">
@@ -300,7 +294,7 @@ export default function MorePage() {
               </span>
               <div>
                 <p className="font-bold text-cream">{t('polls.title')}</p>
-                <p className="text-xs text-cream-muted">{t('polls.subtitle')}</p>
+                <p className="text-xs text-lavender">{t('polls.subtitle')}</p>
               </div>
             </div>
             <ChevronDown
@@ -310,7 +304,7 @@ export default function MorePage() {
             />
           </button>
           {activeTab === 'polls' && (
-            <div className="border-t border-cream/10 p-4 space-y-4">
+            <div className="border-t border-glass p-4 space-y-4">
               {polls.map((poll) => {
                 const totalVotes = poll.options.reduce((sum, o) => sum + o.votes, 0);
                 const selectedOptionId = userVotes[poll.id];
@@ -331,11 +325,11 @@ export default function MorePage() {
                               showToast(t('polls.voted'));
                             }}
                             className={`relative w-full overflow-hidden rounded-xl border p-2.5 text-left text-xs ${
-                              isSelected ? 'border-amber bg-forest-deep' : 'border-cream/15 bg-forest-deep/60'
+                              isSelected ? 'border-amber bg-night/80' : 'border-glass bg-night/55'
                             }`}
                           >
                             <div
-                              className="absolute inset-y-0 left-0 bg-results-gradient"
+                              className="absolute inset-y-0 left-0 bg-results-gradient opacity-45"
                               style={{ width: `${pct}%` }}
                             />
                             <div className="relative flex justify-between gap-2 font-medium">
@@ -354,11 +348,11 @@ export default function MorePage() {
         </div>
 
         {/* 4. Trip Gallery */}
-        <div className="rounded-3xl border border-cream/15 bg-forest-light/75 overflow-hidden">
+        <div className="rounded-3xl border border-glass bg-surface overflow-hidden backdrop-blur-sm">
           <button
             type="button"
             onClick={() => toggleSection('gallery')}
-            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-forest-light"
+            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-surface"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber/15 text-amber">
@@ -366,7 +360,7 @@ export default function MorePage() {
               </span>
               <div>
                 <p className="font-bold text-cream">{t('gallery.title')}</p>
-                <p className="text-xs text-cream-muted">{photos.length} memories shared</p>
+                <p className="text-xs text-lavender">{photos.length} memories shared</p>
               </div>
             </div>
             <ChevronDown
@@ -376,14 +370,14 @@ export default function MorePage() {
             />
           </button>
           {activeTab === 'gallery' && (
-            <div className="border-t border-cream/10 p-4 space-y-3">
+            <div className="border-t border-glass p-4 space-y-3">
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={photoCaption}
                   onChange={(e) => setPhotoCaption(e.target.value)}
                   placeholder="Short caption..."
-                  className="flex-1 rounded-xl border border-cream/20 bg-forest-deep/85 px-3 py-2 text-xs text-cream focus:border-amber focus:outline-none"
+                  className="flex-1 rounded-xl border border-glass bg-night/70 px-3 py-2 text-xs text-cream focus:border-amber focus:outline-none"
                 />
                 <input
                   ref={galleryInputRef}
@@ -396,7 +390,7 @@ export default function MorePage() {
                   type="button"
                   disabled={uploading}
                   onClick={() => galleryInputRef.current?.click()}
-                  className="rounded-xl bg-cta-gradient px-3 py-2 text-xs font-bold text-forest-deep"
+                  className="rounded-xl bg-cta-gradient px-3 py-2 text-xs font-bold text-night"
                 >
                   <ImagePlus className="h-4 w-4" />
                 </button>
@@ -406,7 +400,7 @@ export default function MorePage() {
                   <div
                     key={photo.id}
                     onClick={() => setActivePhotoModal(photo)}
-                    className="cursor-pointer overflow-hidden rounded-xl border border-cream/15 bg-forest-deep"
+                    className="cursor-pointer overflow-hidden rounded-xl border border-glass bg-night"
                   >
                     <img src={photo.url} alt="" className="h-28 w-full object-cover" />
                   </div>
@@ -421,9 +415,9 @@ export default function MorePage() {
       <section className="space-y-2.5">
         <a
           href={`tel:+${EVENT.contactDigits}`}
-          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/70 px-4 py-3 text-sm font-semibold text-cream hover:border-amber/50"
+          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-glass bg-surface px-4 py-3 text-sm font-semibold text-cream backdrop-blur-sm hover:border-amber/50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-forest-deep text-amber">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-night/70 text-amber">
             <Phone className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{t('more.call')}</span>
@@ -433,9 +427,9 @@ export default function MorePage() {
           href={`https://wa.me/${EVENT.contactDigits}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/70 px-4 py-3 text-sm font-semibold text-cream hover:border-amber/50"
+          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-glass bg-surface px-4 py-3 text-sm font-semibold text-cream backdrop-blur-sm hover:border-mint/50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-forest-deep text-amber">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-mint/50 bg-night/70 text-mint">
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{t('more.whatsapp')}</span>
@@ -445,9 +439,9 @@ export default function MorePage() {
           href={`https://t.me/+${EVENT.contactDigits}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/70 px-4 py-3 text-sm font-semibold text-cream hover:border-amber/50"
+          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-glass bg-surface px-4 py-3 text-sm font-semibold text-cream backdrop-blur-sm hover:border-lavender/50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-forest-deep text-amber">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-lavender/50 bg-night/70 text-lavender">
             <Send className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{t('more.telegram')}</span>
@@ -457,9 +451,9 @@ export default function MorePage() {
           href={EVENT.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/70 px-4 py-3 text-sm font-semibold text-cream hover:border-amber/50"
+          className="flex min-h-[52px] items-center gap-3.5 rounded-2xl border border-glass bg-surface px-4 py-3 text-sm font-semibold text-cream backdrop-blur-sm hover:border-amber/50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-forest-deep text-amber">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-night/70 text-amber">
             <MapPin className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{t('more.maps')}</span>
@@ -468,9 +462,9 @@ export default function MorePage() {
         <button
           type="button"
           onClick={downloadIcs}
-          className="flex min-h-[52px] w-full items-center gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/70 px-4 py-3 text-left text-sm font-semibold text-cream hover:border-amber/50"
+          className="flex min-h-[52px] w-full items-center gap-3.5 rounded-2xl border border-glass bg-surface px-4 py-3 text-left text-sm font-semibold text-cream backdrop-blur-sm hover:border-amber/50"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-forest-deep text-amber">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-night/70 text-amber">
             <CalendarPlus className="h-4 w-4" aria-hidden="true" />
           </span>
           <span>{t('more.calendar')}</span>
@@ -479,10 +473,10 @@ export default function MorePage() {
         <button
           type="button"
           onClick={handleShare}
-          className="flex min-h-[52px] w-full items-center justify-between gap-3.5 rounded-2xl border border-cream/15 bg-forest-light/70 px-4 py-3 text-left text-sm font-semibold text-cream hover:border-amber/50"
+          className="flex min-h-[52px] w-full items-center justify-between gap-3.5 rounded-2xl border border-glass bg-surface px-4 py-3 text-left text-sm font-semibold text-cream backdrop-blur-sm hover:border-mint/50"
         >
           <span className="flex items-center gap-3.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/50 bg-forest-deep text-amber">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-mint/50 bg-night/70 text-mint">
               {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
             </span>
             <span>{copied ? t('more.copied') : t('more.share')}</span>
@@ -491,17 +485,17 @@ export default function MorePage() {
       </section>
 
       {/* Offline Emergency Contacts */}
-      <section className="rounded-3xl border border-dashed border-orange/50 bg-forest-light/70 p-4 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange">
+      <section className="rounded-3xl border border-dashed border-amber/40 bg-surface p-4 backdrop-blur-sm space-y-3">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-coral">
           <ShieldAlert className="h-4 w-4" aria-hidden="true" />
           <span>Offline Emergency &amp; First Aid</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
           <a
             href={`tel:${EVENT.emergency.organizerPhone.replace(/[^+\d]/g, '')}`}
-            className="flex flex-col rounded-xl border border-cream/15 bg-forest-deep/75 p-3 transition hover:border-amber"
+            className="flex flex-col rounded-xl border border-glass bg-night/70 p-3 transition hover:border-amber"
           >
-            <span className="text-[11px] font-semibold text-cream-muted">
+            <span className="text-[11px] font-semibold text-lavender">
               {EVENT.emergency.organizerLabel}
             </span>
             <span className="mt-0.5 text-sm font-bold text-amber">
@@ -510,12 +504,12 @@ export default function MorePage() {
           </a>
           <a
             href={`tel:${EVENT.emergency.redCrossPhone}`}
-            className="flex flex-col rounded-xl border border-cream/15 bg-forest-deep/75 p-3 transition hover:border-orange"
+            className="flex flex-col rounded-xl border border-glass bg-night/70 p-3 transition hover:border-coral"
           >
-            <span className="text-[11px] font-semibold text-cream-muted">
+            <span className="text-[11px] font-semibold text-lavender">
               {EVENT.emergency.redCrossLabel}
             </span>
-            <span className="mt-0.5 text-sm font-bold text-orange">
+            <span className="mt-0.5 text-sm font-bold text-coral">
               Call {EVENT.emergency.redCrossPhone}
             </span>
           </a>
@@ -523,7 +517,7 @@ export default function MorePage() {
       </section>
 
       {/* Language Toggle */}
-      <section className="rounded-3xl border border-dashed border-amber/45 bg-forest-light/70 p-4">
+      <section className="rounded-3xl border border-dashed border-amber/40 bg-surface p-4 backdrop-blur-sm">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber">
           <Languages className="h-4 w-4" aria-hidden="true" />
           <span>{t('more.language')}</span>
@@ -540,8 +534,8 @@ export default function MorePage() {
               aria-pressed={lang === item.code}
               className={`min-h-[46px] rounded-xl border text-sm font-bold transition ${
                 lang === item.code
-                  ? 'border-amber bg-amber text-forest-deep'
-                  : 'border-cream/20 bg-forest-deep/60 text-cream-muted'
+                  ? 'border-amber bg-amber text-night'
+                  : 'border-glass bg-night/60 text-lavender'
               }`}
             >
               {item.label}
@@ -554,7 +548,7 @@ export default function MorePage() {
       <div className="pt-2 text-center">
         <Link
           to="/admin"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber/80 hover:text-amber underline underline-offset-4"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber hover:text-flame underline underline-offset-4"
         >
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Organizer / Admin Verification Portal</span>
@@ -571,12 +565,12 @@ export default function MorePage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-cream/20 bg-forest-deep shadow-2xl"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-glass bg-night shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setActivePhotoModal(null)}
-              className="absolute right-3 top-3 z-10 rounded-full bg-night/60 p-2 text-cream"
+              className="absolute right-3 top-3 z-10 rounded-full bg-night/70 p-2 text-cream"
             >
               <X className="h-5 w-5" />
             </button>
@@ -595,7 +589,7 @@ export default function MorePage() {
                     setActivePhotoModal(null);
                     showToast('Photo removed');
                   }}
-                  className="text-orange hover:underline"
+                  className="text-coral hover:underline"
                 >
                   Delete
                 </button>
