@@ -34,8 +34,8 @@ export function ToastProvider({ children }) {
             role="status"
             className={`pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-2xl backdrop-blur-md animate-fade-up ${
               toast.type === 'error'
-                ? 'border-orange/60 bg-forest-deep/95 text-orange'
-                : 'border-amber/50 bg-forest-deep/95 text-amber'
+                ? 'border-coral/60 bg-night/95 text-coral'
+                : 'border-mint/50 bg-night/95 text-mint'
             }`}
           >
             <div className="flex items-center gap-2.5">
@@ -50,7 +50,7 @@ export function ToastProvider({ children }) {
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="rounded-full p-1 text-cream-muted hover:text-cream"
+              className="rounded-full p-1 text-lavender hover:text-cream"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
