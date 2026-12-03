@@ -66,17 +66,17 @@ export default function GalleryPage() {
     <div className="space-y-5 animate-fade-up">
       <header>
         <h1 className="text-2xl font-extrabold text-cream">{t('gallery.title')}</h1>
-        <p className="mt-1 text-sm text-cream-muted">{t('gallery.subtitle')}</p>
+        <p className="mt-1 text-sm text-lavender">{t('gallery.subtitle')}</p>
       </header>
 
-      <div className="space-y-3 rounded-3xl border border-dashed border-amber/45 bg-forest-light/75 p-4">
+      <div className="space-y-3 rounded-3xl border border-dashed border-amber/40 bg-surface p-4 backdrop-blur-sm">
         <input
           type="text"
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
           placeholder={t('gallery.captionPrompt')}
           aria-label={t('gallery.captionPrompt')}
-          className="w-full rounded-xl border border-cream/20 bg-forest-deep/85 px-3.5 py-2.5 text-sm text-cream placeholder:text-cream-muted/50 focus:border-amber focus:outline-none"
+          className="w-full rounded-xl border border-glass bg-night/70 px-3.5 py-2.5 text-sm text-cream placeholder:text-lavender/55 focus:border-amber focus:outline-none"
         />
         <input
           ref={inputRef}
@@ -89,7 +89,7 @@ export default function GalleryPage() {
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-cta-gradient px-5 py-3 text-sm font-extrabold text-forest-deep shadow-lg transition active:scale-95 disabled:opacity-60"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-cta-gradient px-5 py-3 text-sm font-extrabold text-night shadow-lg transition active:scale-95 disabled:opacity-60"
         >
           <ImagePlus className="h-5 w-5" aria-hidden="true" />
           <span>{uploading ? t('common.loading') : t('gallery.addPhoto')}</span>
@@ -97,7 +97,7 @@ export default function GalleryPage() {
       </div>
 
       {photos.length === 0 ? (
-        <div className="rounded-2xl border border-cream/15 bg-forest-light/60 p-8 text-center text-sm text-cream-muted">
+        <div className="rounded-2xl border border-glass bg-surface p-8 text-center text-sm text-lavender backdrop-blur-sm">
           <Camera className="mx-auto mb-2 h-8 w-8 text-amber/70" aria-hidden="true" />
           {t('gallery.empty')}
         </div>
@@ -108,7 +108,7 @@ export default function GalleryPage() {
               key={photo.id}
               type="button"
               onClick={() => setActivePhoto(photo)}
-              className="group overflow-hidden rounded-2xl border border-cream/15 bg-forest-light/75 text-left transition hover:border-amber/50"
+              className="group overflow-hidden rounded-2xl border border-glass bg-surface text-left transition hover:border-amber/50"
             >
               <img
                 src={photo.url}
@@ -117,7 +117,7 @@ export default function GalleryPage() {
                 loading="lazy"
               />
               {photo.caption && (
-                <p className="truncate px-3 py-2 text-xs text-cream-muted">
+                <p className="truncate px-3 py-2 text-xs text-lavender">
                   {photo.caption}
                 </p>
               )}
@@ -135,7 +135,7 @@ export default function GalleryPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-cream/20 bg-forest-deep shadow-2xl"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-glass bg-night shadow-2xl"
           >
             <button
               type="button"
@@ -163,7 +163,7 @@ export default function GalleryPage() {
                     showToast('Photo removed');
                   }}
                   aria-label="Delete photo"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-orange/50 px-3 py-1 text-xs font-bold text-orange hover:bg-orange/15"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-coral/50 px-3 py-1 text-xs font-bold text-coral hover:bg-coral/15"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Delete</span>
